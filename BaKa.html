@@ -1,0 +1,3155 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        font:
+          14px -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background: #fff;
+        color: #000;
+      }
+      img {
+        max-width: 100%;
+      }
+      [hidden]:not([hidden="until-found" i]) {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <title>BakA~~~</title>
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap"
+    />
+    <style>
+      /* Layout: deep-red masthead with logo + name and four tabs; each tab = inputs panel left, live results panel right (stacks on phones) */
+      :root {
+        --red: #b3121b;
+        --red-deep: #8c0d14;
+        --red-soft: #fbe9ea;
+        --bg: #f6f5f4;
+        --surface: #ffffff;
+        --ink: #1d1a1a;
+        --muted: #6b6262;
+        --line: #e4dddd;
+        --good: #1f7a3f;
+        --good-soft: #e5f3ea;
+        --warn: #9a5800;
+        --warn-soft: #fdf1df;
+        --bad: #b3121b;
+        --bad-soft: #fbe9ea;
+        --info: #2d5b8a;
+        --info-soft: #e7eef6;
+        --on-red: #ffffff;
+        --f-display:
+          "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto,
+          sans-serif;
+        --f-body:
+          "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto,
+          sans-serif;
+        --f-num:
+          "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --red: #ec5a61;
+          --red-deep: #6e0c11;
+          --red-soft: #3a1b1d;
+          --bg: #151213;
+          --surface: #1f1b1c;
+          --ink: #f2eded;
+          --muted: #a99f9f;
+          --line: #3a3233;
+          --good: #5cc483;
+          --good-soft: #17301f;
+          --warn: #e7a54a;
+          --warn-soft: #33260f;
+          --bad: #ff6b72;
+          --bad-soft: #3a1b1d;
+          --info: #8db7e3;
+          --info-soft: #1b2836;
+          --on-red: #ffffff;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --red: #ec5a61;
+        --red-deep: #6e0c11;
+        --red-soft: #3a1b1d;
+        --bg: #151213;
+        --surface: #1f1b1c;
+        --ink: #f2eded;
+        --muted: #a99f9f;
+        --line: #3a3233;
+        --good: #5cc483;
+        --good-soft: #17301f;
+        --warn: #e7a54a;
+        --warn-soft: #33260f;
+        --bad: #ff6b72;
+        --bad-soft: #3a1b1d;
+        --info: #8db7e3;
+        --info-soft: #1b2836;
+        --on-red: #ffffff;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--f-body);
+        font-size: 15px;
+        line-height: 1.55;
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+      }
+      .num {
+        font-family: var(--f-num);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .mast {
+        background: var(--red-deep);
+        color: var(--on-red);
+        margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+      .mast .wrap.top {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding-block: 20px 16px;
+        flex-wrap: wrap;
+      }
+      .logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+        background: #fff;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        flex: none;
+        border: 2px solid rgba(255, 255, 255, 0.85);
+      }
+      .logo.has {
+        border: none;
+      }
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .logo .ph {
+        color: #8c0d14;
+        font-size: 10.5px;
+        font-weight: 700;
+        text-align: center;
+        line-height: 1.15;
+        padding: 4px;
+      }
+      .logo:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+      }
+      .mast h1 {
+        font-family: var(--f-display);
+        font-weight: 800;
+        font-size: clamp(24px, 4vw, 34px);
+        letter-spacing: -0.02em;
+        margin: 0;
+        line-height: 1.1;
+      }
+      .mast p {
+        margin: 4px 0 0;
+        opacity: 0.85;
+        font-size: 14px;
+      }
+      .mast .grow {
+        flex: 1;
+        min-width: 0;
+      }
+      .who {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 99px;
+        padding: 5px 14px 5px 5px;
+        font-size: 13.5px;
+        max-width: 100%;
+      }
+      .who img {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        flex: none;
+      }
+      .who span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .tabs .wrap {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+      }
+      .tab {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.8);
+        font: 600 14.5px var(--f-body);
+        padding: 12px 16px;
+        border-radius: 10px 10px 0 0;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .tab[aria-selected="true"] {
+        background: var(--bg);
+        color: var(--red);
+      }
+      .tab:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: -4px;
+      }
+
+      main {
+        padding-block: 24px 56px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      @media (max-width: 860px) {
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .stack {
+        display: grid;
+        gap: 20px;
+        min-width: 0;
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px;
+        min-width: 0;
+      }
+      .panel h2 {
+        font-family: var(--f-display);
+        font-size: 18px;
+        margin: 0 0 4px;
+        letter-spacing: -0.01em;
+      }
+      .panel h3 {
+        font-family: var(--f-display);
+        font-size: 15.5px;
+        margin: 18px 0 8px;
+      }
+      .panel .sub {
+        color: var(--muted);
+        font-size: 13.5px;
+        margin: 0 0 16px;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        margin: 0 0 18px;
+        display: grid;
+        gap: 12px;
+        min-width: 0;
+      }
+      legend {
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--red);
+        margin-bottom: 10px;
+        padding: 0;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 136px;
+        gap: 4px 12px;
+        align-items: center;
+      }
+      .row.wide {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      }
+      @media (max-width: 420px) {
+        .row.wide {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .row label {
+        font-weight: 500;
+      }
+      .row small.h {
+        display: block;
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 400;
+      }
+      .err {
+        grid-column: 1/-1;
+        color: var(--bad);
+        font-size: 12.5px;
+        min-height: 0;
+        text-align: right;
+      }
+      .err:empty {
+        display: none;
+      }
+      input[type="text"],
+      select {
+        width: 100%;
+        font: 500 15px var(--f-num);
+        padding: 9px 11px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      input.txt {
+        font-family: var(--f-body);
+      }
+      input[aria-invalid="true"] {
+        border-color: var(--bad);
+        background: var(--bad-soft);
+      }
+      input:focus-visible,
+      select:focus-visible {
+        outline: 2px solid var(--red);
+        outline-offset: 1px;
+      }
+      .seg {
+        display: flex;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 3px;
+        gap: 3px;
+        flex-wrap: wrap;
+      }
+      .seg button {
+        flex: 1;
+        appearance: none;
+        border: 0;
+        background: transparent;
+        font: 600 13.5px var(--f-body);
+        color: var(--muted);
+        padding: 8px 10px;
+        border-radius: 7px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--surface);
+        color: var(--red);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+      }
+      .seg button:focus-visible {
+        outline: 2px solid var(--red);
+      }
+      .formula {
+        font-family: var(--f-num);
+        font-size: 13px;
+        background: var(--red-soft);
+        border-radius: 9px;
+        padding: 10px 12px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .check {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 14px;
+      }
+      .check input {
+        margin-top: 4px;
+        accent-color: var(--red);
+        flex: none;
+      }
+
+      .big {
+        display: flex;
+        gap: 22px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .big > div {
+        min-width: 0;
+      }
+      .lab {
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .val {
+        font-family: var(--f-num);
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+      .val small {
+        font-size: 14px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .val.word {
+        font-family: var(--f-display);
+        font-weight: 700;
+        font-size: 23px;
+      }
+      .alert {
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 14px;
+        margin-bottom: 12px;
+      }
+      .alert.bad {
+        background: var(--bad-soft);
+        color: var(--bad);
+      }
+      .alert.warn {
+        background: var(--warn-soft);
+        color: var(--warn);
+      }
+      .alert.ok {
+        background: var(--good-soft);
+        color: var(--good);
+      }
+      .alert.info {
+        background: var(--info-soft);
+        color: var(--info);
+      }
+      .tbl {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        text-align: left;
+        font-size: 11.5px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 700;
+        padding: 6px 8px;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      td {
+        padding: 9px 8px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: middle;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      tr.yr td {
+        background: var(--bg);
+        font-weight: 700;
+        font-size: 13px;
+        padding: 7px 8px;
+        color: var(--red);
+      }
+      tr.yr td span {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .grade {
+        display: inline-grid;
+        place-items: center;
+        min-width: 38px;
+        height: 28px;
+        padding: 0 6px;
+        border-radius: 7px;
+        font: 700 14px var(--f-num);
+        background: var(--red-soft);
+        color: var(--red);
+      }
+      .pill {
+        display: inline-block;
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 99px;
+        white-space: nowrap;
+      }
+      .pill.ok {
+        background: var(--good-soft);
+        color: var(--good);
+      }
+      .pill.no {
+        background: var(--bad-soft);
+        color: var(--bad);
+      }
+      .pill.done {
+        background: var(--good);
+        color: var(--surface);
+      }
+      .pill.warn {
+        background: var(--warn-soft);
+        color: var(--warn);
+      }
+      .pill.info {
+        background: var(--info-soft);
+        color: var(--info);
+      }
+      .need {
+        font: 600 16px var(--f-num);
+      }
+      .dim {
+        color: var(--muted);
+      }
+      .mix {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .note {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 14px 0 0;
+      }
+      .note a,
+      .src a {
+        color: var(--red);
+      }
+      .btn {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        font: 600 13.5px var(--f-body);
+        padding: 8px 13px;
+        border-radius: 9px;
+        cursor: pointer;
+      }
+      .btn:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+      .btn.pri {
+        background: var(--red);
+        border-color: var(--red);
+        color: var(--on-red);
+      }
+      .btn.pri:hover {
+        background: var(--red-deep);
+        color: var(--on-red);
+      }
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .btn:focus-visible {
+        outline: 2px solid var(--red);
+        outline-offset: 2px;
+      }
+      .btn.x {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 6px 8px;
+        font-size: 16px;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .status {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .courses td {
+        padding: 5px 4px;
+      }
+      .courses input,
+      .courses select {
+        padding: 7px 8px;
+        font-size: 14px;
+      }
+      .courses .c-name {
+        min-width: 130px;
+      }
+      .courses .c-tc {
+        width: 62px;
+      }
+      .courses .c-gr {
+        width: 74px;
+      }
+      .bar {
+        height: 10px;
+        border-radius: 99px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        position: relative;
+        margin: 6px 0 2px;
+        overflow: hidden;
+      }
+      .bar i {
+        position: absolute;
+        inset: 0 auto 0 0;
+        background: var(--red);
+        border-radius: 99px;
+      }
+      .ticks {
+        position: relative;
+        height: 16px;
+        font: 500 11px var(--f-num);
+        color: var(--muted);
+      }
+      .ticks span {
+        position: absolute;
+        transform: translateX(-50%);
+      }
+      .ticks span:first-child {
+        transform: none;
+      }
+      .ticks span:last-child {
+        transform: translateX(-100%);
+      }
+      .advice {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .advice li {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 10px;
+        align-items: start;
+        font-size: 14.5px;
+      }
+      .advice .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-top: 7px;
+      }
+      .dot.ok {
+        background: var(--good);
+      }
+      .dot.warn {
+        background: var(--warn);
+      }
+      .dot.bad {
+        background: var(--bad);
+      }
+      .dot.info {
+        background: var(--info);
+      }
+      .elig {
+        display: grid;
+        gap: 12px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+        display: grid;
+        gap: 6px;
+      }
+      .card .hd {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+      .card h4 {
+        margin: 0;
+        font-size: 15px;
+        font-family: var(--f-display);
+      }
+      .card p {
+        margin: 0;
+        font-size: 14px;
+      }
+      .card ul {
+        margin: 2px 0 0;
+        padding-left: 18px;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .tips {
+        margin: 0;
+        padding-left: 20px;
+        display: grid;
+        gap: 8px;
+        font-size: 14px;
+      }
+      .tips b {
+        color: var(--ink);
+      }
+      .ai {
+        white-space: pre-wrap;
+        font-size: 14px;
+        background: var(--bg);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-top: 10px;
+      }
+      .ai:empty {
+        display: none;
+      }
+      .cls th.me,
+      .cls td.me {
+        background: var(--red-soft);
+      }
+      .cls th {
+        white-space: normal;
+        line-height: 1.3;
+      }
+      .feedback {
+        margin-top: 24px;
+      }
+      .fb-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+        gap: 24px;
+      }
+      @media (max-width: 860px) {
+        .fb-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .mailrow {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 4px;
+      }
+      .mail {
+        font: 600 15px var(--f-num);
+        user-select: all;
+        overflow-wrap: anywhere;
+        color: var(--red);
+      }
+      textarea {
+        width: 100%;
+        font: 400 15px var(--f-body);
+        padding: 10px 11px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--bg);
+        color: var(--ink);
+        resize: vertical;
+        margin-top: 6px;
+      }
+      textarea:focus-visible {
+        outline: 2px solid var(--red);
+        outline-offset: 1px;
+      }
+      textarea[aria-invalid="true"] {
+        border-color: var(--bad);
+        background: var(--bad-soft);
+      }
+      .fb-foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 4px;
+      }
+      a.btn {
+        text-decoration: none;
+        display: inline-block;
+      }
+      .src {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-top: 12px;
+      }
+      .banner {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .bar i {
+          transition: width 0.3s ease;
+        }
+      }
+    </style>
+
+    <header class="mast">
+      <div class="wrap top">
+        <div class="logo has">
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQEBAQFBQQFBwsHBwYGBw4KCggLEA4RERAOEA8SFBoWEhMYEw8QFh8XGBsbHR0dERYgIh8cIhocHRz/2wBDAQUFBQcGBw0HBw0cEhASHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBz/wAARCACgAKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD4F25pwTir02nyQH5kOD0PrUYiIHTikmDKmD6Gkq2UqMRH2H14pgQUhqcRb8AYJPYU3y+MgUARYPoa6/w18M/E3ivTn1HTdMLWUZZRPNIsSysOqJuI3sPRc474rW+GfgGLxLPPqermWLQLGREkEZw95M3K20Z/vMASW/hUE9cV9e2Oi+ToMbCJYikarHHEP3UIx9yMc4A6fmTzmsp1OU1hT5tT4BuYJLW4lgmQxyxsUdGGCrA4I/OoDXc/FqyFn4/1jaoxK6zcdtyjP65rhyOa0TujNqzsJRRRTEIaSlNJQAUUUUAFFFFABRRRQB9rfFH9naw0+Sa704PZofmLxAyW656bo+XT6ru/3a+fdf8Ah7qOiSK11bEW0vMVyhDQyjj7rjj8OD7Cv0q1RbW701sgr8nAJ2lTjnJ9a+NPiLrMnhDVtQaxQS6bcuI7m1uk3202ehZc4J7BhgjjmueDa0Z1TpnhVv4N1C6mij8qOGOQgedO4SNM/wB5u1a//CJ6HpF1NFdammpGLHzWqMsSnuNxwWI9RxWFax6hrevLY6VBdS3F9c/Z7e1Ehdmc/djJ7noOfevoqH9kzxVD4I1LU2vom1q13M9i2VCDaj7SxzyFJPpzXQjmseSDVbRkItYbRHjHKRwLuJ92x6CufTxA0UitdaZp87NkKJogxj9DkYz9K9z+IP7NV54L8KeENT0yW5vNR1poLW63rtAuZmUKAOoGNxH4VyHj39nLxR4QnEagX8qxrNKkCklC0pQJ78Dd26496GgOdtvH9xJB4ctbeEL/AGS8rNaRDEJd2J3ADvt2rzz8vvX0l8P9de/8PWgluMyXSMoDoEywPPT0z1r5Ru/Dl3oNxdyzb4Ha+liSIL8/7tt24jsCD1r6U+CO7V7WNp2uiY4ivmu2BCmc4HTlifyFc809zopNHgH7QuiXOm+N0neLZFd2sWxs/eZFw4/A15DX2r8fvBdvrfhKSGytw9zpafbI5Xb55NxCsM+w5+or4teMxsQ3GOx61rB3RlVVpEVFLikqzMKQjNLRQA2ilNJQAUUUUAFFFFAH6wi6fUPBWnzQySG7ngZpZJQAryKSrkn3ZWP418neMvCWtfEC/uo7Z8ykMI7Zh8sqqcttIGM8dK+yfC2l3c+i3NhdhpbSGQiEuOiszMV98E/rWhB4K0u2lSWO2jTyXLrtXGSRgn8qw9n71ztlUvFI8t/Zx+BGl+DIxrt/Al1qrP5lvcSxAGJeCOP7yknnrX0bJFEY5VKIVk5dSAQ3AHI+gxWRaTRWyhFUKvYDirwuSykE1tc5XFjtStLedbYSxq/kOJo9wztdR8rDPcVzuqQQqrxsgLTD0Ga2bq8D28Llsbs8/Q1yer67bi7Rt4Pl8fpS5hqLZ534v+Fei6zc3M0trGtxdKyTSYCnYdvyggZAJUZ9ayI/DNt4e0tYbWM+bvLSKmAGb+LccfdAGPzr0CbXYbqeVywSM/MD1+nFR2F1p0G4SMnnvn7/AFOevHrUOSehrGNtTH0XR5prGGe70uJw8YK71BZQe2O1fHXx9+AOp+EdTuvEGi2st1oV3KZm2/M1qzZLBlxwmejfhX3TceIUUEJF8v4Csm/1mCa2lguYopYJkZJIpOVdWGCCPcGpjJRRM4uT0PynePYWBOdvGR0zUZFeg/F/wlB4S8earY2o22jv51uqIFQRtyoGPQcfhXAlMVsnfUwehHRTiBSGmAmKaadRigBtFLikoAKKKKAP3CtrMJAyqm1Rnisu/vIbKNzNII0RfmY1vTfLHgc1wHxN8KHxf4L1fTre6ktb+aJhDKhwyNjqCP5f1xUN2N4auzMW58b6TJOYrbU4GlHBjz835Guk0XUDd27EsScdzXxHZ+EpPB0TS6hdTJq1pvwRCY4Y4yxfBJOZ3LEjc54UKABgV9b/AAqu7rU/DNvNqACXmxGcA9mUMv4YI68iouzeUbq9joNYvTDoZkX/AJZhsfnXheseLY7MXNzdSlI0Ykc9SATXs3icn+yLyMHAI618weONBn119LsLQxCS4my5kJ2spbBBxzk9PxqKibdgpwucp4m8U/EXXI7F/D9pD5V86x28EjL50oJAU+WeApJz1z3IxX0v4F8Df8I7pkV5rFy2oauIUFzcADylkxgqmAAADTfAnw2GmTRTTbZ9VjjEf2lR/wAe8f8Adjz0OON3Wus8Wv8AZoI7CBfJtUXCovOAO5Pr602uVEyd3Y891LUUM8vnOiNuOAvSsa8u9w+T5vryfyqjq9wBcEBsjPB9apxznNYSY1E8M/aYskeXRNRMmyZ1e2MYXIfB3A57YzXztIuK+nP2imL+HdHxjH2p8/Ln+D9K+aZE5rrpu8TlmveKhpKm2jmo2StCBhpB0p+ykxigBtFOooAbRSnpSUAft/Jcq3yhhnFUJwZDjGQeuKxNc1NrXBiGXHUGsW08ZJcTiGSMq543KeprGUkbKL3Lus+DrLVZG82BZnzlN46H1J649q0bLQW0clozHFGyEeWqgAHjBz36Vt2N3HHbrI6/MccHkimazOps2m3DcvAX3q4miqSl7tzndUtYZIU3NvZ1bjseK4Hw7o2mHWkkvI1ZosvGp9T/APXrpNZ8S21u+wuuYgeF5PpXmmia+LjWbt35jtXBO7gHPIGfUCom02bShKMT3h7uCwsZNoAlZeCBXiXjPxRc2tzIUfDOcl2UnA9MVteJdaurmF/InMYA2qp4U9Oh79a8Z1G/udQuDDPNENr4CusrEnufu4xWVSRnGJLLqbXcxZyd4OeRVuB2PPH51WtbWSUAg2xB6BQB+hrSSJbcDzEAHr6VildlvRHjHx2jmv30m1gJdIEd3VfVsAH8ga8Nn0S4BP7lq+39Qt/hPfOXv9R15roALIUtYSAfQZfpWFdaP8GRnGp+IlPqbOD/AOLrupqyOKTuz4xfTJVPMbVE1i68FCM+tfXV1o/wdI+XV/ETH2srf/45WLdaF8JsEjVfEJ9M2cP/AMcqyT5bayYc4qM2ue1fRs+j/CrJ/wCJj4hPv9ki/wDjlZtxpHwrwQuo+IQf+vSL/wCLoA8BFtu6LSNalRyB+de3zaX8NB9y/wBe/G2h/wDi6oSaf8OMZW+1vPb/AEaL/wCLoA8b8kZxjmkMOegr1qXTvh8Rxfa1n/r3jH/s9VJdO8BKPlvtaH1gi/8Ai6AP0o8WwzsrBC69Qcd68Z1PT7gS7jJIgQ5BLHr+HNfVfifRI74NNbgBlIDL2xjtXjmr+HYpS8rfJk5PrXLVg+h006nRlX4a65qk902n3d1JdQQwNNHI/wB7OQNo9Rgnk+ld/Hq8blrOWNmVwSwYdAPf3zXkccc+n3Qms52hkQkRsvUkjBz6jBPH1rM8Z+N7rQJkma3lbEpUFJBtbrk8+gQU4VLLUrk5noZ/xSlvtJ1EizuXnjlk2rk8puyACR6Ng0unWNn4e063sbafJhAaVnJZnf8Aibnqe1eKeMPi3cajYubS0aOWWX/WO4faFbKsPc8n2rj9V+KPiO/sLyPzVR5YXAaNNrBiB8wI5BrPeV0d0lKUFFn0xq+vRacyvI/m3UpLQRStguQuTx0Hr+HFc/aWYuYjcQlw8mWlikXPJOeM849u/HTpXk3wzurvUbSze5nmlueZGlmfexZWIySf88CvbIAzhJ0IQ4/h4Abviokc7jYLe2j3ACMRt/cB4/D/ACKwfG99LpPhrUriHJMUJJ5GRXTvMCjFcB+4Hf3rD1q1XV9NvNPKqftMRj5HByOvPenDciWx8lX3i+7eVgZWLA/Ken51lTeJr1zgzH8DUPiTT7jRdUurK5RlkhfYSe/vWE785Fdy2OJ7mw+vXhz+/b86gOtXZ6zt/wB9GsosTTTTEabarcP1kb86adRnIx5lZtFAF1r6Vu/60hvJT/G351TooAsm6f1J9iTTDcse1Q0UAftmfEStuIYMV2j65QGsDUbKPU7YXUYGCzMQP5V5VL4yMcnyu5YLE3y+ojBI/SvbfDdip8MWcko+aVTN07N0/TFTIqJ5jqelmWdEUiJEIYHHv/8AWrhvEejjVbGW0k+XndG3deTyK901TSY2yPLU59hXDax4XeZhtSZcdNxGB/jXLKJ1QnY+KvF/g25027uEWMrGbjeoI/vLyPzXP41yl1pTwsmVIwemetfVnxe0mK38PrdvGVeGUB2XuMcE+ma+d9UmV1iYKWEj/Lgc5zxVKOh7tOPtqambfwrsJYNNsQ5O+VJD9PmNeyrujVLZVOQoJPbJrlPBujNGyXJg8mOFAqrngsevHau7jhaQhievJUetYyPMqtOTKIt3Vhv4K9CvNSyWnKuB8o6VrR2YGCIyDVpbMEYwMUR3Odng3xa+FZ8U239o6ZGP7ShXa45/eKOfpmvli+sZ7CV4biNklRiCGGCD6V+is1pjoucc4Arxb4wfCiPxHYy6rp9uDqUYyY4sL5o/xrqhPoYTifJGaKs39nLY3DwTRmORDgqeoqqa2MAJpRTaUdKADNJmg0UAGaM0UUAfcOg37614jsLIcm8aCIAckZAU/wAxX3NaWqadY21nF/q7eJYl+ijH9K/O74P6m+ofFTwrAp3A3sQI9htz/Kv0RlkO9setAynexI/RGPrgVi3FkMEqsqrj+JAf1roWYY7/AJVWMIIzmU47McZrORdzjrjQLC/gmgvrdJ7eYbJI3iyHU9RXnuqfBTw3pEy3GhaDBBKvKySu0gjPfarE44/Kvb3HlkYUK3uciszUY0cOzEsdpAx71DWhvCtKGieh89JoE9pEu9sg4IJrWt7QhQG+8K7LUtOjZDESMp/qxjt/+us6SyWJRn72ORXO46luXMrmUtuBStEKslTuIqJwRmrSsQzNuEwDVCaIOjAjPHT1rSueARmqLkjp61SC10fPnxh+DqXqz61o1qROF3SRRruJPr618zXdpNaStFNG0bpwQwwRX6P/AGcPGeOTXlfxK+B2m+LEkvLK2EGonn93/H9ea0jKxhKJ8VGgdK3/ABP4T1HwzqUtnfWrwOrEDeRz9OTWDjFbXMwptOoNADaKKKAPqf8AZdgk1r41eG0ji8zynknbI6KsZPoe+K/SBiAeQa/OT9i61ubz426fcRoWgtbSdpGyflyu0H61+j0q7c5HI65oGQySlBk4C/3qqtPj5nDlh/ep8jEHKct79Koz3LD5XUnPcdKljRFLeMzEMPpis64u8K2AasvgksTiqMsEj7tq5HrmsmanPXjmRiSvI71jzq7njn3rVvdqyGNlZpD0Udx3NZcwhjfGHXPZQWANZsu+hVaEnhsY9qrSqV6qce3NaYjLlVXnPc0SaddjomB6rxTEcrdGAnG5wT6qRVPy1DDBzXRajp8wTMqyEN/eIwaxI4x5u3GMdqANKyttw5HatNdLWWM549KXTYQV59K10CqtXFImR5B8UPhDY+NdPmEq7btVLQzNJkKcd14zXxJ4j+H+reHb66tpUSXyG2kxcn8q/TeaOOdCrE+2DivG/ij8LP7YkTUYNSvrZicfuVVguO5yD+taJozkj4CkgeFtsilH/usMGoyPmxX0H4j0W2t4v+Jlc2NzDkj95CnnceuCCM9q4qXw74Uv/mF6LAD+43P5d6six5fiiu31X4b31rGZrC4tdQtz8ytBIA+3sSp6/hXGzW8lu5SRSrjgqwwR+FAH29+wV4YeXWPEfiOWM/Z7eFbVGyMOzckY68CvuSaZDnCkD0r5t/Yh0caf8HJLwTvI9/fyybDICqFQF4GBtP1zX0e0wcAkYz2oHYoXd35YOUbH+yKxX1CF2AFw6A/wOuM1tXNxPED5duko/wBpwtYtxcWVxOImDi6IJ2OOmB2/xqGxob9pDMAoDe5OBVa51MW8CSPkluRHCpdiKqvpqXbMr3EqRnsoGa1dM0e10qArbRsN2cs5yTnr1qHFmhzV9pt5qRjZIpbcseWfBAX8D1rPfws8MqFr64+8cspHNdjcfIQo4yMKB2rndQv9qNGFLunr61DVikyjcTW+msuZGuZR0ixgn3qxbXkF6c7XQY5B3cVi22pxC4AuYcPnrjp+NdQt1/o/ypx2pxVwbOc1aCJ8srbSBnOD/jXMW7BmO5cnJ+YdK6LXbpyr/KBx1zXLW74Y46A5oasCZ1VlII4+etWhOJDjNYkd0MKSeDwK07VNzAhfx9KaQty9FE3mZ5qzcQRtAwkxhhgh14NTwRhAGbkVznjXX002xkETBJ8ZUeaE4Hfk1pGJEmeA/FW7sbSQWkATyQ5HmPBvAb0AxkY9QPzr558QWkQufNPySk8BJS3mD1AyAPyr0zx3rFlc3lxNbzAX8snzSRgyyN6je7fJn/ZBFeU3UjPdtcF1njjHzKSMZ7A8VZJYsLa9hgMkNjM6EZ3IgJAHX5Rk5+laCalZ6zbiDVtIWbj5ZVZklRen3cZaun8JarpniOJ9EmFrb31wQIJJgi7j/dDsrbcnv+tOuPhZfWupC2uJLi4WVsBIhj5h2VyMcj8D6igD/9k="
+            alt="Logo Bách Khoa"
+          />
+        </div>
+        <div class="grow">
+          <h1>BakA~~~~~~</h1>
+          <p>
+            Điểm học phần · lộ trình bằng tốt nghiệp · điều kiện học lên thạc
+            sĩ, tiến sĩ
+          </p>
+        </div>
+        <div class="who" id="whoChip" hidden>
+          <img id="whoImg" alt="" /><span id="whoName"></span>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Chọn công cụ">
+        <div class="wrap" role="tablist">
+          <button
+            class="tab"
+            role="tab"
+            id="t-hs"
+            aria-controls="p-hs"
+            aria-selected="true"
+          >
+            Hồ sơ của tôi
+          </button>
+          <button
+            class="tab"
+            role="tab"
+            id="t-hp"
+            aria-controls="p-hp"
+            aria-selected="false"
+          >
+            Điểm học phần
+          </button>
+          <button
+            class="tab"
+            role="tab"
+            id="t-tn"
+            aria-controls="p-tn"
+            aria-selected="false"
+          >
+            Tốt nghiệp &amp; lộ trình
+          </button>
+          <button
+            class="tab"
+            role="tab"
+            id="t-sdh"
+            aria-controls="p-sdh"
+            aria-selected="false"
+          >
+            Học lên ThS/TS
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <!-- ===================== HỒ SƠ ===================== -->
+      <section id="p-hs" role="tabpanel" aria-labelledby="t-hs">
+        <div class="grid">
+          <div class="panel">
+            <h2>Thông tin hiện tại</h2>
+            <p class="sub" id="loginNote">Đang kiểm tra đăng nhập…</p>
+            <div class="alert info" id="sampleBanner">
+              Đang hiển thị <b>số liệu ví dụ</b>. Sửa theo thông tin của bạn rồi
+              bấm Lưu hồ sơ.
+            </div>
+
+            <fieldset>
+              <legend>Sinh viên</legend>
+              <div class="row wide">
+                <label for="f-ten">Họ và tên</label
+                ><input
+                  type="text"
+                  class="txt"
+                  id="f-ten"
+                  maxlength="60"
+                  placeholder="Nguyễn Văn A"
+                  autocomplete="name"
+                />
+                <div class="err" id="f-ten-err"></div>
+              </div>
+              <div class="row wide">
+                <label for="f-mssv"
+                  >Mã số sinh viên<small class="h"
+                    >8 hoặc 9 chữ số</small
+                  ></label
+                ><input
+                  type="text"
+                  id="f-mssv"
+                  maxlength="9"
+                  inputmode="numeric"
+                  placeholder="20231234"
+                />
+                <div class="err" id="f-mssv-err"></div>
+              </div>
+              <div class="row wide">
+                <label for="f-nganh">Ngành / Trường, Khoa</label
+                ><input
+                  type="text"
+                  class="txt"
+                  id="f-nganh"
+                  maxlength="80"
+                  placeholder="Kỹ thuật Máy tính"
+                />
+                <div class="err" id="f-nganh-err"></div>
+              </div>
+              <div class="row wide">
+                <label for="f-he">Hệ đào tạo</label>
+                <select id="f-he">
+                  <option value="cn">Cử nhân (4 năm)</option>
+                  <option value="ks">Kỹ sư (5 năm)</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Kết quả học tập</legend>
+              <div class="row">
+                <label for="f-tong"
+                  >Tổng tín chỉ chương trình<small class="h"
+                    >Cử nhân ~128–132, kỹ sư ~156–164</small
+                  ></label
+                ><input
+                  type="text"
+                  id="f-tong"
+                  inputmode="numeric"
+                  maxlength="3"
+                />
+                <div class="err" id="f-tong-err"></div>
+              </div>
+              <div class="row">
+                <label for="f-ky"
+                  >Số học kỳ chính đã học xong<small class="h"
+                    >Không tính kỳ hè</small
+                  ></label
+                ><input
+                  type="text"
+                  id="f-ky"
+                  inputmode="numeric"
+                  maxlength="2"
+                />
+                <div class="err" id="f-ky-err"></div>
+              </div>
+              <div class="row">
+                <label for="f-cpa"
+                  >CPA hiện tại<small class="h"
+                    >Thang 4, tối đa 2 chữ số thập phân</small
+                  ></label
+                ><input
+                  type="text"
+                  id="f-cpa"
+                  inputmode="decimal"
+                  maxlength="4"
+                />
+                <div class="err" id="f-cpa-err"></div>
+              </div>
+              <div class="row">
+                <label for="f-tc">Số tín chỉ đã tích lũy</label
+                ><input
+                  type="text"
+                  id="f-tc"
+                  inputmode="numeric"
+                  maxlength="3"
+                />
+                <div class="err" id="f-tc-err"></div>
+              </div>
+              <div class="row">
+                <label for="f-hl"
+                  >Tín chỉ phải học lại<small class="h"
+                    >Tổng TC các môn từng bị F</small
+                  ></label
+                ><input
+                  type="text"
+                  id="f-hl"
+                  inputmode="numeric"
+                  maxlength="3"
+                />
+                <div class="err" id="f-hl-err"></div>
+              </div>
+              <label class="check"
+                ><input type="checkbox" id="f-kl" /> Đã bị kỷ luật từ mức cảnh
+                cáo trở lên</label
+              >
+            </fieldset>
+
+            <fieldset>
+              <legend>Mục tiêu và định hướng</legend>
+              <div class="row wide">
+                <label for="f-target">Loại bằng mục tiêu</label>
+                <select id="f-target">
+                  <option value="xs">Xuất sắc (CPA ≥ 3,60)</option>
+                  <option value="gioi">Giỏi (CPA ≥ 3,20)</option>
+                  <option value="kha">Khá (CPA ≥ 2,50)</option>
+                  <option value="tb">Trung bình (CPA ≥ 2,00)</option>
+                </select>
+              </div>
+              <div class="row wide">
+                <label for="f-dh">Sau khi tốt nghiệp</label>
+                <select id="f-dh">
+                  <option value="lam">Đi làm</option>
+                  <option value="ths">Học thạc sĩ</option>
+                  <option value="ts">Học tiến sĩ</option>
+                </select>
+              </div>
+              <label class="check"
+                ><input type="checkbox" id="f-nckh" /> Có công trình nghiên cứu
+                khoa học (bài báo, đề tài NCKH sinh viên…)</label
+              >
+              <label class="check"
+                ><input type="checkbox" id="f-kn" /> Có kinh nghiệm công tác
+                đúng chuyên môn</label
+              >
+            </fieldset>
+
+            <div class="actions">
+              <button type="button" class="btn pri" id="saveBtn">
+                Lưu hồ sơ
+              </button>
+              <button type="button" class="btn" id="resetBtn">
+                Xóa về ví dụ
+              </button>
+              <span class="status" id="saveStatus" role="status"></span>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="panel" aria-live="polite">
+              <h2 id="hsHello">Hướng giải quyết</h2>
+              <p class="sub">Tính từ hồ sơ bên trái, cập nhật khi bạn sửa.</p>
+              <div class="big">
+                <div>
+                  <div class="lab">CPA</div>
+                  <div class="val" id="h-cpa">—</div>
+                </div>
+                <div>
+                  <div class="lab">Tiến độ</div>
+                  <div class="val" id="h-tc">—</div>
+                </div>
+                <div>
+                  <div class="lab">Nếu giữ nguyên</div>
+                  <div class="val word" id="h-loai">—</div>
+                </div>
+              </div>
+              <ul class="advice" id="adviceList"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== ĐIỂM HỌC PHẦN ===================== -->
+      <section id="p-hp" role="tabpanel" aria-labelledby="t-hp" hidden>
+        <div class="grid">
+          <div class="panel">
+            <h2>Nhập điểm quá trình</h2>
+            <p class="sub">
+              Mặc định theo thông báo đánh giá các học phần Toán ĐC của Khoa
+              Toán–Tin, HK1 2026–2027.
+            </p>
+            <fieldset>
+              <legend>Cách tính</legend>
+              <div
+                class="seg"
+                role="group"
+                aria-label="Cách tính điểm quá trình"
+              >
+                <button type="button" id="m-toan" aria-pressed="true">
+                  Toán ĐC (50/50, chi tiết)
+                </button>
+                <button type="button" id="m-chung" aria-pressed="false">
+                  Học phần khác (nhập ĐQT)
+                </button>
+              </div>
+            </fieldset>
+            <div id="box-toan">
+              <fieldset>
+                <legend>Chuyên cần và tích cực (ĐCT, −2 đến 2)</legend>
+                <div class="row">
+                  <label for="vang"
+                    >Số buổi vắng<small class="h"
+                      >0 buổi: +1 · 1–2: 0 · 3–4: −1 · ≥5: −2</small
+                    ></label
+                  ><input
+                    type="text"
+                    id="vang"
+                    inputmode="numeric"
+                    maxlength="2"
+                    value="0"
+                  />
+                  <div class="err" id="vang-err"></div>
+                </div>
+                <div class="row">
+                  <label for="tichcuc"
+                    >Điểm tích cực<small class="h"
+                      >Tổng các GV chấm, mỗi GV 0 / 0,5 / 1 (tính tối đa
+                      1)</small
+                    ></label
+                  ><input
+                    type="text"
+                    id="tichcuc"
+                    inputmode="decimal"
+                    maxlength="3"
+                    value="1"
+                  />
+                  <div class="err" id="tichcuc-err"></div>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Đánh giá liên tục (ĐLT, 0–10)</legend>
+                <div class="row">
+                  <label for="dlt"
+                    >Số bài trắc nghiệm online đạt<small class="h"
+                      >10 bài, mỗi bài đạt được 1 điểm</small
+                    ></label
+                  ><input
+                    type="text"
+                    id="dlt"
+                    inputmode="numeric"
+                    maxlength="2"
+                    value="7"
+                  />
+                  <div class="err" id="dlt-err"></div>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Kiểm tra giữa kỳ (ĐGK, 0–30)</legend>
+                <div class="row">
+                  <label for="dgk"
+                    >Điểm giữa kỳ<small class="h"
+                      >15 câu × 2 điểm, nên luôn là số chẵn</small
+                    ></label
+                  ><input
+                    type="text"
+                    id="dgk"
+                    inputmode="numeric"
+                    maxlength="2"
+                    value="20"
+                  />
+                  <div class="err" id="dgk-err"></div>
+                </div>
+                <label class="check"
+                  ><input type="checkbox" id="vangGK" /> Không có bài kiểm tra
+                  giữa kỳ</label
+                >
+              </fieldset>
+              <div class="formula">
+                ĐQT = ĐCT + 0,2×ĐLT + 0,6×ĐGK/3 → làm tròn 0,5
+              </div>
+            </div>
+            <div id="box-chung" hidden>
+              <fieldset>
+                <legend>Điểm quá trình và trọng số</legend>
+                <div class="row">
+                  <label for="dqtTay"
+                    >Điểm quá trình (ĐQT)<small class="h"
+                      >Thang 10</small
+                    ></label
+                  ><input
+                    type="text"
+                    id="dqtTay"
+                    inputmode="decimal"
+                    maxlength="5"
+                    value="7"
+                  />
+                  <div class="err" id="dqtTay-err"></div>
+                </div>
+                <div class="row">
+                  <label for="wck"
+                    >Trọng số cuối kỳ<small class="h"
+                      >Xem trong đề cương học phần</small
+                    ></label
+                  >
+                  <select id="wck">
+                    <option value="0.5">50% (QT 50%)</option>
+                    <option value="0.6">60% (QT 40%)</option>
+                    <option value="0.7" selected>70% (QT 30%)</option>
+                    <option value="0.8">80% (QT 20%)</option>
+                  </select>
+                </div>
+              </fieldset>
+              <div class="formula" id="fChung">ĐHP = 0,3×ĐQT + 0,7×ĐCK</div>
+            </div>
+            <fieldset style="margin: 18px 0 0">
+              <legend>Đã có điểm cuối kỳ? (không bắt buộc)</legend>
+              <div class="row">
+                <label for="dck"
+                  >Điểm cuối kỳ (ĐCK)<small class="h"
+                    >Để trống nếu chưa thi</small
+                  ></label
+                ><input
+                  type="text"
+                  id="dck"
+                  inputmode="decimal"
+                  maxlength="5"
+                  placeholder="—"
+                />
+                <div class="err" id="dck-err"></div>
+              </div>
+            </fieldset>
+          </div>
+          <div class="panel" aria-live="polite">
+            <h2>Kết quả</h2>
+            <p class="sub">Điểm cuối kỳ tối thiểu để đạt từng mức điểm chữ.</p>
+            <div id="hpAlert"></div>
+            <div class="big">
+              <div>
+                <div class="lab">Điểm quá trình</div>
+                <div class="val" id="oQT">—</div>
+              </div>
+              <div id="oCTbox">
+                <div class="lab">ĐCT</div>
+                <div class="val" id="oCT">—</div>
+              </div>
+              <div id="oHPbox" hidden>
+                <div class="lab">Điểm học phần</div>
+                <div class="val" id="oHP">—</div>
+              </div>
+            </div>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Điểm chữ</th>
+                    <th>Thang 10</th>
+                    <th>Thang 4</th>
+                    <th>ĐCK cần</th>
+                  </tr>
+                </thead>
+                <tbody id="needBody"></tbody>
+              </table>
+            </div>
+            <p class="note">
+              ĐQT và ĐCK làm tròn đến 0,5; ĐHP không làm tròn. Trượt nếu ĐQT
+              &lt; 3, ĐCK &lt; 3, ĐHP &lt; 4 hoặc không có bài giữa kỳ. Nguồn:
+              <a
+                href="https://fami.hust.edu.vn/wp-content/uploads/%C4%90%C3%A1nh-gi%C3%A1-c%C3%A1c-HP-To%C3%A1n-%C4%90C-HK1-n%C4%83m-h%E1%BB%8Dc-2026-2027.pdf"
+                target="_blank"
+                rel="noopener"
+                >Thông báo của Khoa Toán–Tin</a
+              >.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TỐT NGHIỆP & LỘ TRÌNH ===================== -->
+      <section id="p-tn" role="tabpanel" aria-labelledby="t-tn" hidden>
+        <div class="grid">
+          <div class="stack">
+            <div class="panel" aria-live="polite">
+              <h2>Xếp loại bằng tốt nghiệp</h2>
+              <p class="sub" id="tnFrom">—</p>
+              <div id="tnAlert"></div>
+              <div class="big">
+                <div>
+                  <div class="lab">CPA hiện tại</div>
+                  <div class="val" id="oCPA">—</div>
+                </div>
+                <div>
+                  <div class="lab">CPA tối đa có thể</div>
+                  <div class="val" id="oMax">—</div>
+                </div>
+                <div>
+                  <div class="lab">Nếu giữ nguyên</div>
+                  <div class="val word" id="oLoai">—</div>
+                </div>
+              </div>
+              <div class="bar" aria-hidden="true"><i id="cpaBar"></i></div>
+              <div class="ticks" aria-hidden="true">
+                <span style="left: 0">0</span><span style="left: 50%">2,0</span
+                ><span style="left: 62.5%">2,5</span
+                ><span style="left: 80%">3,2</span
+                ><span style="left: 90%">3,6</span
+                ><span style="left: 100%">4,0</span>
+              </div>
+              <div class="tbl" style="margin-top: 12px">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Loại bằng</th>
+                      <th>CPA</th>
+                      <th>GPA nên giữ các kỳ sau</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tnBody"></tbody>
+                </table>
+              </div>
+              <p class="note">
+                ĐHBK Hà Nội xếp 4 hạng tốt nghiệp: Xuất sắc (3,60–4,00), Giỏi
+                (3,20–3,59), Khá (2,50–3,19), Trung bình (2,00–2,49). Bằng Xuất
+                sắc/Giỏi bị hạ một mức nếu tín chỉ phải học lại vượt 5% tổng tín
+                chỉ hoặc bị kỷ luật từ mức cảnh cáo.
+              </p>
+            </div>
+            <div class="panel">
+              <h2>Tính CPA từ bảng điểm</h2>
+              <p class="sub">
+                Không bắt buộc. Nhập từng học phần, rồi đưa kết quả vào hồ sơ.
+              </p>
+              <div class="tbl">
+                <table class="courses">
+                  <thead>
+                    <tr>
+                      <th>Học phần</th>
+                      <th>TC</th>
+                      <th>Điểm</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="cBody"></tbody>
+                </table>
+              </div>
+              <div class="actions" style="margin-top: 10px">
+                <button type="button" class="btn" id="addC">
+                  + Thêm học phần
+                </button>
+                <button type="button" class="btn" id="clearC">Xóa hết</button>
+                <button type="button" class="btn pri" id="useC">
+                  Dùng cho hồ sơ
+                </button>
+              </div>
+              <p class="status" id="cSum" style="margin-top: 10px"></p>
+              <h3>Nên học cải thiện môn nào trước</h3>
+              <div class="tbl">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Học phần</th>
+                      <th>Hiện tại</th>
+                      <th>Nếu đạt A, CPA tăng</th>
+                    </tr>
+                  </thead>
+                  <tbody id="impBody"></tbody>
+                </table>
+              </div>
+              <p class="note">
+                Ở ĐHBK, học phần có thể học lại để cải thiện, điểm cao nhất được
+                tính vào CPA. Môn nhiều tín chỉ, điểm thấp cho mức tăng lớn
+                nhất.
+              </p>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="panel" aria-live="polite">
+              <h2>Lộ trình theo từng năm</h2>
+              <p class="sub" id="clsSub">
+                GPA các kỳ sau cần giữ cho từng loại bằng.
+              </p>
+              <div class="tbl">
+                <table class="cls">
+                  <thead>
+                    <tr>
+                      <th>Xếp loại</th>
+                      <th>Ngưỡng CPA toàn khóa</th>
+                      <th id="colA">GPA các kỳ sau<br />Hệ 4 năm</th>
+                      <th id="colB">GPA các kỳ sau<br />Hệ 5 năm</th>
+                      <th>Điểm chữ cần giữ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="clsBody"></tbody>
+                </table>
+              </div>
+              <p class="note">
+                GPA nên giữ không bao giờ thấp hơn ngưỡng của loại bằng. Nếu CPA
+                hiện tại đã trên ngưỡng, về toán học bạn có thể học thấp hơn mà
+                vẫn đạt, nhưng chỉ cần thêm một môn điểm kém là tụt hạng. Mức
+                tối thiểu theo tính toán vẫn được ghi kèm để tham khảo. Cột tô
+                màu là hệ của bạn.
+              </p>
+              <h3>Chi tiết từng học kỳ</h3>
+              <div class="row wide" style="margin-bottom: 14px">
+                <label for="rTarget">Mục tiêu</label>
+                <select id="rTarget">
+                  <option value="xs">Xuất sắc (3,60)</option>
+                  <option value="gioi">Giỏi (3,20)</option>
+                  <option value="kha">Khá (2,50)</option>
+                  <option value="tb">Trung bình (2,00)</option>
+                </select>
+              </div>
+              <div id="rAlert"></div>
+              <div class="tbl">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Học kỳ</th>
+                      <th>TC</th>
+                      <th>GPA kỳ</th>
+                      <th>CPA sau kỳ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="panel">
+              <h2>Cách học để lấy bằng Giỏi, Xuất sắc</h2>
+              <ol class="tips">
+                <li>
+                  <b>Chắc ngay từ năm 1–2.</b> Các môn đại cương như Giải tích,
+                  Đại số, Vật lý có nhiều tín chỉ và chiếm phần lớn CPA đầu
+                  khóa. CPA càng về cuối càng khó kéo lên vì mẫu số lớn dần.
+                </li>
+                <li>
+                  <b>Không để bị F.</b> Một môn F vừa kéo CPA xuống, vừa cộng
+                  vào số tín chỉ học lại. Học lại quá 5% tổng tín chỉ thì bằng
+                  Xuất sắc/Giỏi bị hạ một mức dù CPA đủ.
+                </li>
+                <li>
+                  <b>Lấy trọn điểm quá trình.</b> ĐQT chiếm 30–50% điểm học
+                  phần. Đi học đủ (+1 chuyên cần), lên bảng, làm đủ bài trắc
+                  nghiệm online là phần điểm dễ nhất.
+                </li>
+                <li>
+                  <b>Tính trước điểm cuối kỳ cần đạt.</b> Dùng tab Điểm học phần
+                  sau giữa kỳ để biết môn nào cần dồn sức, môn nào đã an toàn.
+                </li>
+                <li>
+                  <b>Đăng ký vừa sức.</b> Kỳ quá tải làm tụt GPA. Dùng kỳ hè để
+                  giảm tải hoặc học cải thiện.
+                </li>
+                <li>
+                  <b>Học cải thiện có chọn lọc.</b> Ưu tiên môn nhiều tín chỉ
+                  đang C, C+ (xem bảng bên trái).
+                </li>
+                <li>
+                  <b>Tham gia nghiên cứu khoa học sinh viên.</b> Có công trình
+                  NCKH mở thêm đường dự tuyển tiến sĩ khi tốt nghiệp hạng khá.
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SAU ĐẠI HỌC ===================== -->
+      <section id="p-sdh" role="tabpanel" aria-labelledby="t-sdh" hidden>
+        <div class="grid">
+          <div class="panel" aria-live="polite">
+            <h2>Điều kiện học lên thạc sĩ, tiến sĩ</h2>
+            <p class="sub" id="sdhFrom">—</p>
+            <div class="alert info">
+              Theo Thông tư 53/2026/TT-BGDĐT, có hiệu lực từ 30/6/2026, áp dụng
+              cho các đợt tuyển sinh thạc sĩ, tiến sĩ thông báo từ
+              <b>01/01/2027</b>.
+            </div>
+            <div class="elig" id="eligList"></div>
+          </div>
+          <div class="stack">
+            <div class="panel">
+              <h2>Tóm tắt quy định mới</h2>
+              <ol class="tips">
+                <li>
+                  <b>Học trước học phần thạc sĩ khi còn là sinh viên:</b> kết
+                  quả học tập từ loại khá trở lên. Được công nhận tối đa 40%
+                  khối lượng chương trình thạc sĩ cùng nhóm ngành (Điều 4, khoản
+                  3).
+                </li>
+                <li>
+                  <b>Học trước học phần tiến sĩ khi còn là sinh viên:</b> đã
+                  tích lũy tối thiểu 70% khối lượng chương trình đại học và CPA
+                  loại giỏi trở lên. Được công nhận tối đa 25% khối lượng chương
+                  trình tiến sĩ (Điều 4, khoản 4).
+                </li>
+                <li>
+                  <b>Dự tuyển thạc sĩ:</b> đã tốt nghiệp hoặc đủ điều kiện công
+                  nhận tốt nghiệp đại học, và đáp ứng yêu cầu đầu vào của cơ sở
+                  đào tạo (Điều 6).
+                </li>
+                <li>
+                  <b>Dự tuyển tiến sĩ không cần bằng thạc sĩ:</b> tốt nghiệp đại
+                  học hạng giỏi trở lên. Tốt nghiệp hạng khá phải đáp ứng thêm
+                  yêu cầu về công trình nghiên cứu khoa học hoặc kinh nghiệm
+                  công tác theo quy định của chương trình (Điều 14, khoản 1).
+                </li>
+                <li>
+                  <b>Đủ điều kiện dự tuyển chưa phải là trúng tuyển.</b> Mỗi
+                  trường tự đặt yêu cầu về kiến thức nền, ngoại ngữ, năng lực
+                  nghiên cứu, hướng nghiên cứu.
+                </li>
+              </ol>
+              <p class="src">
+                Nguồn:
+                <a
+                  href="https://luatvietnam.vn/giao-duc/thong-tu-53-2026-tt-bgddt-quy-che-tuyen-sinh-va-dao-tao-sau-dai-hoc-moi-nhat-440236-d1.html"
+                  target="_blank"
+                  rel="noopener"
+                  >LuatVietnam – Thông tư 53/2026/TT-BGDĐT</a
+                >
+                ·
+                <a
+                  href="https://tuoitre.vn/cu-nhan-loai-kha-duoc-du-tuyen-thang-tien-si-bac-thac-si-con-can-thiet-100261116152215842.htm"
+                  target="_blank"
+                  rel="noopener"
+                  >Tuổi Trẻ</a
+                >. Nên đối chiếu văn bản gốc của Bộ GD&amp;ĐT.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel feedback" aria-labelledby="fbTitle">
+        <div class="fb-grid">
+          <div>
+            <h2 id="fbTitle">Góp ý cho trang</h2>
+            <p class="sub">
+              Thấy sai công thức, sai quy định hay muốn thêm tính năng? Viết góp
+              ý rồi gửi qua email.
+            </p>
+            <div class="lab">Email nhận góp ý</div>
+            <div class="mailrow">
+              <span class="mail" id="fbMail"
+                >khoi.td2612145@sis.hust.edu.vn</span
+              ><button type="button" class="btn" id="fbCopyMail">
+                Sao chép email
+              </button>
+            </div>
+            <p class="note">
+              Nếu bấm "Mở ứng dụng email" mà không thấy gì, hãy bấm "Sao chép
+              góp ý" rồi dán vào email gửi tới địa chỉ trên.
+            </p>
+          </div>
+          <form id="fbForm" novalidate>
+            <div class="row wide">
+              <label for="fbName"
+                >Tên của bạn<small class="h">Không bắt buộc</small></label
+              ><input type="text" class="txt" id="fbName" maxlength="60" />
+            </div>
+            <div class="row wide">
+              <label for="fbType">Loại góp ý</label>
+              <select id="fbType">
+                <option>Báo lỗi tính toán</option>
+                <option>Sai quy định</option>
+                <option>Đề xuất tính năng</option>
+                <option>Khác</option>
+              </select>
+            </div>
+            <label
+              for="fbMsg"
+              style="font-weight: 500; display: block; margin-top: 12px"
+              >Nội dung</label
+            >
+            <textarea
+              id="fbMsg"
+              maxlength="1000"
+              rows="4"
+              placeholder="Ví dụ: Ở tab Điểm học phần, khi nhập ... thì kết quả ..."
+            ></textarea>
+            <div class="fb-foot">
+              <span class="err" id="fbMsg-err" style="text-align: left"></span
+              ><span class="status" id="fbCount">0/1000</span>
+            </div>
+            <div class="actions" style="margin-top: 8px">
+              <a
+                class="btn pri"
+                id="fbSend"
+                href="mailto:khoi.td2612145@sis.hust.edu.vn"
+                target="_blank"
+                rel="noopener"
+                >Mở ứng dụng email</a
+              >
+              <button type="button" class="btn" id="fbCopy">
+                Sao chép góp ý
+              </button>
+              <span class="status" id="fbStatus" role="status"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        const $ = (id) => document.getElementById(id);
+        const fmt = (x, d = 2) =>
+          Number(x).toLocaleString("vi-VN", {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: d,
+          });
+        const fmtF = (x, d = 2) =>
+          Number(x).toLocaleString("vi-VN", {
+            minimumFractionDigits: d,
+            maximumFractionDigits: d,
+          });
+        const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+        const store = {
+          get(k) {
+            try {
+              return localStorage.getItem(k);
+            } catch (e) {
+              return null;
+            }
+          },
+          set(k, v) {
+            try {
+              localStorage.setItem(k, v);
+            } catch (e) {}
+          },
+          del(k) {
+            try {
+              localStorage.removeItem(k);
+            } catch (e) {}
+          },
+        };
+
+        const GRADES = [
+          { l: "A+", min: 9.5, g: 4 },
+          { l: "A", min: 8.5, g: 4 },
+          { l: "B+", min: 8.0, g: 3.5 },
+          { l: "B", min: 7.0, g: 3 },
+          { l: "C+", min: 6.5, g: 2.5 },
+          { l: "C", min: 5.5, g: 2 },
+          { l: "D+", min: 5.0, g: 1.5 },
+          { l: "D", min: 4.0, g: 1 },
+        ];
+        const ALL = GRADES.concat([{ l: "F", min: 0, g: 0 }]);
+        const G4 = [
+          { l: "A", g: 4 },
+          { l: "B+", g: 3.5 },
+          { l: "B", g: 3 },
+          { l: "C+", g: 2.5 },
+          { l: "C", g: 2 },
+          { l: "D+", g: 1.5 },
+          { l: "D", g: 1 },
+        ];
+        const LV = {
+          xs: { n: "Xuất sắc", min: 3.6 },
+          gioi: { n: "Giỏi", min: 3.2 },
+          kha: { n: "Khá", min: 2.5 },
+          tb: { n: "Trung bình", min: 2.0 },
+        };
+        const LV_ORDER = ["xs", "gioi", "kha", "tb"];
+        const r05 = (x) => Math.round(x * 2 + 1e-9) / 2;
+
+        /* ================= input limits ================= */
+        const RULES = {
+          vang: { min: 0, max: 60, int: true, label: "Số buổi vắng" },
+          tichcuc: { min: 0, max: 3, step: 0.5, label: "Điểm tích cực" },
+          dlt: { min: 0, max: 10, int: true, label: "Số bài đạt" },
+          dgk: {
+            min: 0,
+            max: 30,
+            int: true,
+            even: true,
+            label: "Điểm giữa kỳ",
+          },
+          dqtTay: { min: 0, max: 10, dec: 2, label: "ĐQT" },
+          dck: { min: 0, max: 10, dec: 2, optional: true, label: "ĐCK" },
+          "f-tong": { min: 90, max: 200, int: true, label: "Tổng tín chỉ" },
+          "f-ky": {
+            min: 0,
+            max: () => (S.he === "ks" ? 14 : 12),
+            int: true,
+            label: "Số học kỳ",
+          },
+          "f-cpa": { min: 0, max: 4, dec: 2, label: "CPA" },
+          "f-tc": {
+            min: 0,
+            max: () => S.tong,
+            int: true,
+            label: "Tín chỉ tích lũy",
+            maxMsg: "không vượt quá tổng tín chỉ chương trình",
+          },
+          "f-hl": {
+            min: 0,
+            max: () => S.tong,
+            int: true,
+            label: "Tín chỉ học lại",
+            maxMsg: "không vượt quá tổng tín chỉ chương trình",
+          },
+        };
+        function setErr(id, msg) {
+          const e = $(id + "-err");
+          if (e) e.textContent = msg;
+          $(id).setAttribute("aria-invalid", msg ? "true" : "false");
+        }
+        function sanitize(el, r) {
+          let v = el.value;
+          if (r.int) v = v.replace(/[^0-9]/g, "");
+          else {
+            v = v.replace(/[^0-9.,]/g, "").replace(",", ".");
+            const p = v.split(".");
+            if (p.length > 2) v = p[0] + "." + p.slice(1).join("");
+          }
+          if (v !== el.value) el.value = v;
+        }
+        /* returns {v (usable, clamped), ok} */
+        function readNum(id) {
+          const r = RULES[id],
+            el = $(id);
+          const s = el.value.trim().replace(",", ".");
+          const max = typeof r.max === "function" ? r.max() : r.max;
+          if (s === "") {
+            if (r.optional) {
+              setErr(id, "");
+              return { v: null, ok: true };
+            }
+            setErr(id, r.label + " chưa nhập");
+            return { v: r.min, ok: false };
+          }
+          let v = Number(s);
+          if (!isFinite(v)) {
+            setErr(id, "Không phải số hợp lệ");
+            return { v: r.min, ok: false };
+          }
+          let msg = "";
+          if (v < r.min || v > max)
+            msg =
+              r.label +
+              " phải từ " +
+              fmt(r.min) +
+              " đến " +
+              fmt(max) +
+              (v > max && r.maxMsg ? " (" + r.maxMsg + ")" : "");
+          else if (r.int && !Number.isInteger(v))
+            msg = r.label + " phải là số nguyên";
+          else if (r.even && v % 2 !== 0)
+            msg = "Mỗi câu 2 điểm nên điểm giữa kỳ phải là số chẵn";
+          else if (
+            r.step &&
+            Math.abs(v / r.step - Math.round(v / r.step)) > 1e-9
+          )
+            msg = r.label + " chỉ nhận bội số của " + fmt(r.step);
+          else if (r.dec != null && (s.split(".")[1] || "").length > r.dec)
+            msg = "Tối đa " + r.dec + " chữ số thập phân";
+          setErr(id, msg);
+          v = clamp(v, r.min, max);
+          if (r.int) v = Math.round(v);
+          if (r.even) v = Math.floor(v / 2) * 2;
+          if (r.step) v = Math.round(v / r.step) * r.step;
+          return { v, ok: !msg };
+        }
+        /* on blur: snap out-of-range values back into range */
+        function snap(id) {
+          const r = RULES[id],
+            el = $(id);
+          if (el.value.trim() === "") {
+            if (!r.optional) {
+              const d = defaultFor(id);
+              if (d != null) {
+                el.value = String(d);
+              }
+            }
+            readNum(id);
+            return;
+          }
+          const { v, ok } = readNum(id);
+          if (!ok) {
+            el.value = r.int ? String(v) : String(Math.round(v * 100) / 100);
+            readNum(id);
+          }
+        }
+        function defaultFor(id) {
+          return {
+            vang: 0,
+            tichcuc: 0,
+            dlt: 0,
+            dgk: 0,
+            dqtTay: 0,
+            "f-tong": S.he === "ks" ? 160 : 132,
+            "f-ky": 0,
+            "f-cpa": 0,
+            "f-tc": 0,
+            "f-hl": 0,
+          }[id];
+        }
+        function bindNum(id, cb) {
+          const el = $(id),
+            r = RULES[id];
+          el.addEventListener("input", () => {
+            sanitize(el, r);
+            cb();
+          });
+          el.addEventListener("blur", () => {
+            snap(id);
+            cb();
+          });
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              el.blur();
+            }
+          });
+        }
+
+        /* ================= tabs ================= */
+        const TABS = ["hs", "hp", "tn", "sdh"];
+        function setTab(w) {
+          if (!TABS.includes(w)) w = "hs";
+          TABS.forEach((t) => {
+            $("t-" + t).setAttribute("aria-selected", t === w);
+            $("p-" + t).hidden = t !== w;
+          });
+          store.set("bk-tab", w);
+        }
+        TABS.forEach((t) => ($("t-" + t).onclick = () => setTab(t)));
+        setTab(store.get("bk-tab") || "hs");
+
+        /* ================= profile state ================= */
+        const SAMPLE = {
+          ten: "",
+          mssv: "",
+          nganh: "",
+          he: "cn",
+          tong: 132,
+          ky: 1,
+          cpa: 3.12,
+          tc: 68,
+          hl: 0,
+          kl: false,
+          target: "gioi",
+          dh: "ths",
+          nckh: false,
+          kn: false,
+          isSample: true,
+        };
+        let S = Object.assign({}, SAMPLE);
+        const TXT = ["ten", "mssv", "nganh"];
+        function fillForm() {
+          $("f-ten").value = S.ten || "";
+          $("f-mssv").value = S.mssv || "";
+          $("f-nganh").value = S.nganh || "";
+          $("f-he").value = S.he;
+          $("f-tong").value = S.tong;
+          $("f-ky").value = S.ky;
+          $("f-cpa").value = S.cpa;
+          $("f-tc").value = S.tc;
+          $("f-hl").value = S.hl;
+          $("f-kl").checked = !!S.kl;
+          $("f-target").value = S.target;
+          $("rTarget").value = S.target;
+          $("f-dh").value = S.dh;
+          $("f-nckh").checked = !!S.nckh;
+          $("f-kn").checked = !!S.kn;
+          $("sampleBanner").hidden = !S.isSample;
+        }
+        function readForm() {
+          S.ten = $("f-ten").value.trim().slice(0, 60);
+          S.nganh = $("f-nganh").value.trim().slice(0, 80);
+          const m = $("f-mssv").value.replace(/\D/g, "");
+          if (m !== $("f-mssv").value) $("f-mssv").value = m;
+          S.mssv = m;
+          setErr(
+            "f-mssv",
+            m && !/^\d{8,9}$/.test(m) ? "MSSV gồm 8 hoặc 9 chữ số" : "",
+          );
+          S.he = $("f-he").value;
+          S.tong = readNum("f-tong").v;
+          S.ky = readNum("f-ky").v;
+          S.cpa = readNum("f-cpa").v;
+          S.tc = readNum("f-tc").v;
+          S.hl = readNum("f-hl").v;
+          S.kl = $("f-kl").checked;
+          S.target = $("f-target").value;
+          S.dh = $("f-dh").value;
+          S.nckh = $("f-nckh").checked;
+          S.kn = $("f-kn").checked;
+        }
+        function formValid() {
+          return !document.querySelector('#p-hs input[aria-invalid="true"]');
+        }
+        let dirty = false;
+        function onProfileChange() {
+          readForm();
+          S.isSample = false;
+          $("sampleBanner").hidden = true;
+          dirty = true;
+          $("saveStatus").textContent = "Có thay đổi chưa lưu";
+          renderAll();
+        }
+        ["f-tong", "f-ky", "f-cpa", "f-tc", "f-hl"].forEach((id) =>
+          bindNum(id, onProfileChange),
+        );
+        ["f-ten", "f-mssv", "f-nganh"].forEach((id) =>
+          $(id).addEventListener("input", onProfileChange),
+        );
+        ["f-he", "f-kl", "f-target", "f-dh", "f-nckh", "f-kn"].forEach((id) =>
+          $(id).addEventListener("change", () => {
+            if (id === "f-he") {
+              const t = readNum("f-tong").v;
+              if (S.he !== $("f-he").value) {
+                if ($("f-he").value === "ks" && t < 150)
+                  $("f-tong").value = 160;
+                if ($("f-he").value === "cn" && t > 140)
+                  $("f-tong").value = 132;
+              }
+            }
+            onProfileChange();
+          }),
+        );
+        $("rTarget").addEventListener("change", () => {
+          $("f-target").value = $("rTarget").value;
+          onProfileChange();
+        });
+
+        /* ================= derived academics ================= */
+        function loaiKey(c) {
+          for (const k of LV_ORDER) {
+            if (c >= LV[k].min - 1e-9) return k;
+          }
+          return null;
+        }
+        function downgradeActive() {
+          return S.kl || S.hl > 0.05 * S.tong + 1e-9;
+        }
+        function applyDown(k) {
+          if (!k || !downgradeActive()) return k;
+          return k === "xs" ? "gioi" : k === "gioi" ? "kha" : k;
+        }
+        function loaiName(k) {
+          return k ? LV[k].n : "Chưa đủ điều kiện tốt nghiệp";
+        }
+        function needFor(min) {
+          const rem = S.tong - S.tc;
+          if (rem <= 0) return S.cpa >= min - 1e-9 ? -Infinity : Infinity;
+          return (min * S.tong - S.cpa * S.tc) / rem;
+        }
+        function maxCPA() {
+          const rem = Math.max(0, S.tong - S.tc);
+          return (S.cpa * S.tc + 4 * rem) / S.tong;
+        }
+        function semTotal() {
+          return S.he === "ks" ? 10 : 8;
+        }
+        function mixText(r, rem) {
+          if (r <= 1 + 1e-9) return "Chỉ cần qua môn (D trở lên)";
+          for (let i = 0; i < G4.length - 1; i++) {
+            const hi = G4[i],
+              lo = G4[i + 1];
+            if (r <= hi.g + 1e-9 && r > lo.g + 1e-9) {
+              if (Math.abs(r - hi.g) < 1e-9)
+                return "Tất cả các môn từ " + hi.l + " trở lên";
+              const xh = Math.ceil(((r - lo.g) / (hi.g - lo.g)) * rem - 1e-9);
+              if (xh >= rem) return "Tất cả các môn từ " + hi.l + " trở lên";
+              return (
+                "Ví dụ: " +
+                xh +
+                " TC điểm " +
+                hi.l +
+                " + " +
+                (rem - xh) +
+                " TC điểm " +
+                lo.l
+              );
+            }
+          }
+          return "Tất cả các môn A/A+";
+        }
+        const gpaCeil = (x) => Math.ceil(x * 100 - 1e-9) / 100;
+        /* GPA to keep in later semesters: never below the class threshold */
+        function recFor(min, total, tc, cpa) {
+          const rem = total - tc;
+          if (rem <= 0) return null;
+          const need = (min * total - cpa * tc) / rem;
+          return { need, rec: Math.max(need, min), rem };
+        }
+        const lc = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+        const minTxt = (n) =>
+          n <= 1 + 1e-9
+            ? "chỉ cần qua môn"
+            : "tối thiểu " + fmtF(gpaCeil(n), 2);
+        function letterHint(g) {
+          if (g > 4 + 1e-9) return "Không thể (cần trên 4,0)";
+          if (g >= 3.75) return "Gần như toàn điểm A";
+          if (g >= 3.5) return "Chủ yếu điểm A và B+";
+          if (g >= 3.0) return "Xen kẽ điểm B và B+";
+          if (g >= 2.5) return "Chủ yếu điểm C+ và B";
+          if (g >= 2.0) return "Chủ yếu điểm C và C+";
+          return "Chủ yếu điểm C và D+";
+        }
+
+        /* ================= Hồ sơ: advice ================= */
+        function renderAdvice() {
+          $("hsHello").textContent = S.ten
+            ? "Hướng giải quyết cho " + S.ten.split(" ").slice(-1)[0]
+            : "Hướng giải quyết";
+          const rem = S.tong - S.tc;
+          $("h-cpa").textContent = fmtF(S.cpa, 2);
+          $("h-tc").innerHTML =
+            fmt(S.tc, 0) + " <small>/ " + fmt(S.tong, 0) + " TC</small>";
+          const cur = applyDown(loaiKey(S.cpa));
+          $("h-loai").textContent = S.tc ? loaiName(cur) : "—";
+          const A = [];
+          const add = (t, html) =>
+            A.push(
+              '<li><span class="dot ' +
+                t +
+                '"></span><div>' +
+                html +
+                "</div></li>",
+            );
+          // progress
+          const perSem = S.tong / semTotal();
+          const expected = Math.round(perSem * S.ky);
+          if (S.ky > 0) {
+            if (S.tc < expected - 6)
+              add(
+                "warn",
+                "Bạn đang <b>chậm tiến độ</b>: sau " +
+                  S.ky +
+                  " kỳ nên có khoảng " +
+                  expected +
+                  " TC, hiện có " +
+                  S.tc +
+                  " TC. Cân nhắc học thêm kỳ hè hoặc tăng nhẹ số tín chỉ mỗi kỳ để kịp ra trường đúng hạn.",
+              );
+            else
+              add(
+                "ok",
+                "Tiến độ tín chỉ ổn: " +
+                  S.tc +
+                  " TC sau " +
+                  S.ky +
+                  " kỳ (chuẩn khoảng " +
+                  expected +
+                  " TC).",
+              );
+          }
+          if (S.cpa < 2 && S.tc > 0)
+            add(
+              "bad",
+              "CPA dưới 2,00 thì <b>chưa đủ điều kiện tốt nghiệp</b>. Ưu tiên học lại các môn F và môn D nhiều tín chỉ, giảm số tín chỉ đăng ký để tập trung.",
+            );
+          // target
+          const T = LV[S.target];
+          const need = needFor(T.min);
+          if (rem <= 0) {
+            add(
+              S.cpa >= T.min ? "ok" : "bad",
+              S.cpa >= T.min
+                ? "Bạn đã đủ tín chỉ và CPA cho bằng " + T.n + "."
+                : "Bạn đã đủ tín chỉ, CPA hiện tại chưa đạt mức " +
+                    T.n +
+                    ". Có thể học cải thiện để nâng CPA trước khi xét tốt nghiệp.",
+            );
+          } else if (need > 4 + 1e-9) {
+            const mk = loaiKey(maxCPA());
+            add(
+              "bad",
+              "Mục tiêu <b>" +
+                T.n +
+                "</b> không còn đạt được kể cả khi tất cả các môn còn lại đạt A (cần GPA " +
+                fmtF(need, 2) +
+                "). Mức cao nhất có thể là <b>" +
+                loaiName(mk) +
+                "</b> (CPA tối đa " +
+                fmtF(maxCPA(), 2) +
+                "). Học cải thiện các môn điểm thấp là cách duy nhất để nâng trần.",
+            );
+          } else {
+            const remSem = Math.max(1, semTotal() - S.ky);
+            const tcK = Math.round(rem / remSem);
+            const rec = Math.max(need, T.min);
+            add(
+              rec > 3.6 ? "warn" : "info",
+              "Để đạt <b>" +
+                T.n +
+                "</b>, mỗi kỳ còn lại nên giữ GPA từ <b>" +
+                fmtF(gpaCeil(rec), 2) +
+                "</b> (" +
+                lc(letterHint(rec)) +
+                ")" +
+                (need < T.min - 1e-9
+                  ? ". CPA của bạn đang trên ngưỡng nên về tính toán " +
+                    minTxt(need) +
+                    ", nhưng giữ bằng ngưỡng mới chắc chắn"
+                  : "") +
+                ". Với khoảng " +
+                tcK +
+                " TC/kỳ trong " +
+                remSem +
+                " kỳ: " +
+                mixText(rec, tcK) +
+                ". Xem chi tiết ở tab Tốt nghiệp &amp; lộ trình.",
+            );
+          }
+          // downgrade
+          const lim = Math.floor(0.05 * S.tong);
+          if (S.kl)
+            add(
+              "bad",
+              "Do đã bị kỷ luật từ mức cảnh cáo, bằng Xuất sắc/Giỏi sẽ bị <b>hạ một mức</b>.",
+            );
+          if (S.hl > 0.05 * S.tong)
+            add(
+              "bad",
+              "Tín chỉ phải học lại (" +
+                S.hl +
+                " TC) đã vượt 5% tổng (" +
+                lim +
+                " TC): bằng Xuất sắc/Giỏi sẽ bị <b>hạ một mức</b> dù CPA đủ.",
+            );
+          else if (S.target === "xs" || S.target === "gioi")
+            add(
+              S.hl > 0 ? "warn" : "ok",
+              "Bạn còn được học lại tối đa <b>" +
+                Math.max(0, lim - S.hl) +
+                " TC</b> nữa (giới hạn 5% = " +
+                lim +
+                " TC) trước khi bị hạ bằng. Tránh để thêm môn F.",
+            );
+          // orientation
+          if (S.dh === "ths") {
+            if (S.cpa >= 2.5)
+              add(
+                "ok",
+                "Bạn đủ điều kiện <b>học trước học phần thạc sĩ</b> ngay khi còn là sinh viên (loại khá trở lên, tối đa 40% chương trình thạc sĩ). Hỏi Phòng Đào tạo về chương trình tích hợp cử nhân – thạc sĩ / kỹ sư – thạc sĩ.",
+              );
+            else
+              add(
+                "info",
+                "Cần CPA từ 2,50 (loại khá) để được học trước học phần thạc sĩ. Bạn còn thiếu " +
+                  fmtF(2.5 - S.cpa, 2) +
+                  " điểm.",
+              );
+          }
+          if (S.dh === "ts") {
+            const gk = applyDown(loaiKey(S.cpa));
+            if (gk === "xs" || gk === "gioi")
+              add(
+                "ok",
+                "Với hạng hiện tại, khi tốt nghiệp bạn có thể <b>dự tuyển thẳng tiến sĩ</b> không cần bằng thạc sĩ. Hãy giữ CPA từ 3,20 và tìm thầy hướng dẫn, hướng nghiên cứu từ năm 3.",
+              );
+            else if (gk === "kha")
+              add(
+                S.nckh || S.kn ? "ok" : "warn",
+                "Hạng khá vẫn dự tuyển tiến sĩ được nếu có <b>công trình nghiên cứu khoa học</b> hoặc kinh nghiệm công tác theo yêu cầu chương trình. " +
+                  (S.nckh || S.kn
+                    ? "Bạn đã có điều kiện bổ sung."
+                    : "Nên tham gia NCKH sinh viên hoặc viết bài báo cùng giảng viên."),
+              );
+            else
+              add(
+                "warn",
+                "Để dự tuyển tiến sĩ thẳng từ đại học cần tốt nghiệp từ hạng khá (kèm NCKH) hoặc giỏi. Nếu không, có thể học thạc sĩ trước.",
+              );
+            const pct = S.tc / S.tong;
+            if (pct >= 0.7 && S.cpa >= 3.2)
+              add(
+                "ok",
+                "Bạn đủ điều kiện <b>học trước học phần tiến sĩ</b> (đã tích lũy ≥ 70% và CPA loại giỏi).",
+              );
+            else
+              add(
+                "info",
+                "Học trước học phần tiến sĩ cần tích lũy ≥ 70% chương trình (" +
+                  Math.ceil(0.7 * S.tong) +
+                  " TC) và CPA ≥ 3,20. Hiện: " +
+                  S.tc +
+                  " TC, CPA " +
+                  fmtF(S.cpa, 2) +
+                  ".",
+              );
+          }
+          if (S.dh === "lam" && S.cpa >= 3.2)
+            add(
+              "info",
+              "Bằng Giỏi trở lên là lợi thế khi ứng tuyển. Kết hợp thực tập từ năm 3 để có kinh nghiệm.",
+            );
+          $("adviceList").innerHTML = A.join("");
+        }
+
+        /* ================= Tốt nghiệp ================= */
+        function profileLine() {
+          return (
+            "Dựa trên hồ sơ: CPA " +
+            fmtF(S.cpa, 2) +
+            " · " +
+            S.tc +
+            "/" +
+            S.tong +
+            " TC · đã học " +
+            S.ky +
+            "/" +
+            semTotal() +
+            " kỳ" +
+            (S.isSample ? " (số liệu ví dụ)" : "") +
+            ". Sửa ở tab Hồ sơ của tôi."
+          );
+        }
+        function renderTN() {
+          $("tnFrom").textContent = profileLine();
+          const rem = S.tong - S.tc,
+            down = downgradeActive();
+          $("oCPA").textContent = fmtF(S.cpa, 2);
+          $("oMax").textContent = fmtF(maxCPA(), 2);
+          const cur = applyDown(loaiKey(S.cpa));
+          $("oLoai").textContent = S.tc
+            ? loaiName(cur) +
+              (down && (loaiKey(S.cpa) === "xs" || loaiKey(S.cpa) === "gioi")
+                ? " ↓"
+                : "")
+            : "—";
+          $("cpaBar").style.width = (clamp(S.cpa, 0, 4) / 4) * 100 + "%";
+          $("tnAlert").innerHTML = down
+            ? '<div class="alert warn">Đang áp dụng hạ bậc (' +
+              (S.kl ? "kỷ luật" : "học lại " + S.hl + " TC > 5%") +
+              "): Xuất sắc thành Giỏi, Giỏi thành Khá.</div>"
+            : "";
+          let html = "";
+          LV_ORDER.forEach((k) => {
+            const L = LV[k];
+            let cell;
+            if (rem <= 0)
+              cell =
+                S.cpa >= L.min - 1e-9
+                  ? '<span class="pill ok">Đạt</span>'
+                  : '<span class="pill no">Không đạt</span>';
+            else {
+              const need = needFor(L.min);
+              if (need > 4 + 1e-9)
+                cell =
+                  '<span class="pill no">Không còn khả năng</span><div class="mix">Cần ' +
+                  fmtF(need, 2) +
+                  " (&gt; 4,0)</div>";
+              else {
+                const rec = Math.max(need, L.min);
+                cell =
+                  '<span class="need">≥ ' +
+                  fmtF(gpaCeil(rec), 2) +
+                  '</span><div class="mix">' +
+                  letterHint(rec) +
+                  (need < L.min - 1e-9 ? " · " + minTxt(need) : "") +
+                  "</div>";
+              }
+            }
+            const hit =
+              down && (k === "xs" || k === "gioi")
+                ? ' <span class="pill warn">bị hạ</span>'
+                : "";
+            html +=
+              '<tr><td style="font-weight:600">' +
+              L.n +
+              hit +
+              '</td><td class="num dim">' +
+              fmtF(L.min, 2) +
+              "+</td><td>" +
+              cell +
+              "</td></tr>";
+          });
+          $("tnBody").innerHTML = html;
+          renderRoadmap();
+        }
+        function renderClassTable() {
+          const totA = S.he === "cn" ? S.tong : 130,
+            totB = S.he === "ks" ? S.tong : 150;
+          $("colA").innerHTML = "GPA các kỳ sau<br>Hệ 4 năm (~" + totA + " TC)";
+          $("colB").innerHTML =
+            "GPA các kỳ sau<br>Hệ 4,5–5 năm (~" + totB + " TC)";
+          $("colA").className = S.he === "cn" ? "me" : "";
+          $("colB").className = S.he === "ks" ? "me" : "";
+          $("clsSub").textContent =
+            "Tính từ CPA " +
+            fmtF(S.cpa, 2) +
+            " trên " +
+            S.tc +
+            " TC đã tích lũy" +
+            (S.isSample ? " (số liệu ví dụ)" : "") +
+            ".";
+          const cell = (min, total, me) => {
+            const r = recFor(min, total, S.tc, S.cpa);
+            let h;
+            if (!r)
+              h =
+                S.cpa >= min - 1e-9
+                  ? '<span class="pill ok">Đã đạt</span>'
+                  : '<span class="pill no">Không đạt</span>';
+            else if (r.need > 4 + 1e-9)
+              h = '<span class="pill no">Không thể</span>';
+            else
+              h =
+                '<span class="need">≥ ' +
+                fmtF(gpaCeil(r.rec), 2) +
+                "</span>" +
+                (r.need < min - 1e-9
+                  ? '<div class="mix">' + minTxt(r.need) + "</div>"
+                  : "");
+            return '<td class="' + (me ? "me" : "") + '">' + h + "</td>";
+          };
+          let html = "";
+          LV_ORDER.forEach((k, i) => {
+            const L = LV[k];
+            const hi =
+              i === 0 ? "4,00" : fmtF(LV[LV_ORDER[i - 1]].min - 0.01, 2);
+            const own = recFor(L.min, S.tong, S.tc, S.cpa);
+            const hint = own
+              ? letterHint(own.rec)
+              : S.cpa >= L.min
+                ? "Đã đủ tín chỉ"
+                : "—";
+            html +=
+              '<tr><td style="font-weight:600">' +
+              L.n +
+              '</td><td class="num dim">' +
+              fmtF(L.min, 2) +
+              " – " +
+              hi +
+              "</td>" +
+              cell(L.min, totA, S.he === "cn") +
+              cell(L.min, totB, S.he === "ks") +
+              "<td>" +
+              hint +
+              "</td></tr>";
+          });
+          $("clsBody").innerHTML = html;
+        }
+        function renderRoadmap() {
+          renderClassTable();
+          const T = LV[S.target];
+          const rem = S.tong - S.tc;
+          const st = semTotal();
+          let remSem = st - S.ky,
+            extended = false;
+          let alert = "";
+          if (rem <= 0) {
+            $("rBody").innerHTML = "";
+            $("rAlert").innerHTML =
+              '<div class="alert ok">Bạn đã tích lũy đủ tín chỉ. CPA hiện tại ' +
+              fmtF(S.cpa, 2) +
+              " ứng với bằng " +
+              loaiName(applyDown(loaiKey(S.cpa))) +
+              ".</div>";
+            return;
+          }
+          if (remSem <= 0) {
+            remSem = Math.ceil(rem / 20);
+            extended = true;
+          }
+          let need = needFor(T.min);
+          let gpa;
+          if (need > 4 + 1e-9) {
+            gpa = 4;
+            alert +=
+              '<div class="alert bad">Không còn đạt được ' +
+              T.n +
+              ". Lộ trình dưới đây giả định đạt A mọi môn, cho CPA tối đa " +
+              fmtF(maxCPA(), 2) +
+              " (" +
+              loaiName(loaiKey(maxCPA())) +
+              ").</div>";
+          } else if (need < T.min - 1e-9) {
+            gpa = T.min;
+            alert +=
+              '<div class="alert ok">CPA hiện tại đã trên ngưỡng ' +
+              T.n +
+              ". Giữ GPA mỗi kỳ từ <b>" +
+              fmtF(gpa, 2) +
+              "</b> (" +
+              lc(letterHint(gpa)) +
+              ") thì chắc chắn đạt. Về tính toán " +
+              minTxt(need) +
+              ", nhưng không nên dựa vào khoảng dư này.</div>";
+          } else {
+            gpa = gpaCeil(need);
+            alert +=
+              '<div class="alert info">Giữ GPA mỗi kỳ từ <b>' +
+              fmtF(gpa, 2) +
+              "</b> (" +
+              lc(letterHint(gpa)) +
+              ") trong " +
+              remSem +
+              " kỳ còn lại.</div>";
+          }
+          if (extended)
+            alert +=
+              '<div class="alert warn">Đã hết số kỳ chuẩn (' +
+              st +
+              " kỳ) nhưng còn " +
+              rem +
+              " TC. Lộ trình tính thêm " +
+              remSem +
+              " kỳ, khoảng 20 TC/kỳ.</div>";
+          const base = Math.floor(rem / remSem),
+            extra = rem % remSem;
+          if (base + (extra ? 1 : 0) > 25)
+            alert +=
+              '<div class="alert warn">Khoảng ' +
+              (base + (extra ? 1 : 0)) +
+              " TC/kỳ là khối lượng nặng. Cân nhắc học kỳ hè để giảm tải.</div>";
+          if (downgradeActive() && (S.target === "xs" || S.target === "gioi"))
+            alert +=
+              '<div class="alert warn">Lưu ý: dù CPA đạt, bằng sẽ bị hạ một mức do ' +
+              (S.kl ? "kỷ luật" : "học lại vượt 5%") +
+              ".</div>";
+          $("rAlert").innerHTML = alert;
+          let pts = S.cpa * S.tc,
+            cr = S.tc,
+            html = "",
+            lastYear = -1;
+          const rows = [];
+          for (let i = 0; i < remSem; i++) {
+            const idx = S.ky + i;
+            const year = Math.floor(idx / 2) + 1,
+              hk = (idx % 2) + 1;
+            const tc = base + (i < extra ? 1 : 0);
+            pts += tc * gpa;
+            cr += tc;
+            rows.push({ year, hk, tc, cpa: pts / cr, cr });
+          }
+          rows.forEach((r, i) => {
+            if (r.year !== lastYear) {
+              const yrRows = rows.filter((x) => x.year === r.year);
+              const end = yrRows[yrRows.length - 1];
+              html +=
+                '<tr class="yr"><td colspan="4">Năm ' +
+                r.year +
+                " <span>· cuối năm: CPA ≈ " +
+                fmtF(end.cpa, 2) +
+                ", " +
+                end.cr +
+                " TC, " +
+                loaiName(loaiKey(end.cpa)) +
+                "</span></td></tr>";
+              lastYear = r.year;
+            }
+            html +=
+              "<tr><td>HK" +
+              r.hk +
+              '</td><td class="num">' +
+              r.tc +
+              '</td><td><span class="need">' +
+              fmtF(gpa, 2) +
+              '</span><div class="mix">' +
+              mixText(gpa, r.tc) +
+              '</div></td><td class="num">' +
+              fmtF(r.cpa, 2) +
+              "</td></tr>";
+          });
+          $("rBody").innerHTML = html;
+        }
+
+        /* ================= course list ================= */
+        const SAMPLE_C = [
+          ["Giải tích I", 4, "B+"],
+          ["Đại số", 4, "C+"],
+          ["Vật lý đại cương I", 3, "B"],
+          ["Tin học đại cương", 4, "A+"],
+          ["Triết học Mác–Lênin", 3, "C"],
+          ["Tiếng Anh I", 3, "B+"],
+        ];
+        let cid = 0;
+        function addRow(n = "", tc = 3, gr = "B") {
+          const tr = document.createElement("tr");
+          const k = cid++;
+          const opts = ALL.map(
+            (g) =>
+              "<option" +
+              (g.l === gr ? " selected" : "") +
+              ">" +
+              g.l +
+              "</option>",
+          ).join("");
+          tr.innerHTML =
+            '<td><input type="text" class="txt c-name" id="cn' +
+            k +
+            '" maxlength="60" value="' +
+            esc(n) +
+            '" aria-label="Tên học phần"></td><td><input type="text" class="c-tc" id="ct' +
+            k +
+            '" inputmode="numeric" maxlength="2" value="' +
+            tc +
+            '" aria-label="Số tín chỉ (1–15)"></td><td><select class="c-gr" id="cg' +
+            k +
+            '" aria-label="Điểm chữ">' +
+            opts +
+            '</select></td><td><button type="button" class="btn x" aria-label="Xóa học phần">×</button></td>';
+          const tcIn = tr.querySelector(".c-tc");
+          tcIn.addEventListener("input", () => {
+            tcIn.value = tcIn.value.replace(/\D/g, "");
+            const v = +tcIn.value;
+            tcIn.setAttribute(
+              "aria-invalid",
+              !tcIn.value || v < 1 || v > 15 ? "true" : "false",
+            );
+            renderCourses();
+          });
+          tcIn.addEventListener("blur", () => {
+            let v = +tcIn.value;
+            if (!v || v < 1) v = 1;
+            if (v > 15) v = 15;
+            tcIn.value = v;
+            tcIn.setAttribute("aria-invalid", "false");
+            renderCourses();
+          });
+          tr.querySelector(".x").onclick = () => {
+            tr.remove();
+            renderCourses();
+          };
+          $("cBody").appendChild(tr);
+        }
+        SAMPLE_C.forEach((s) => addRow(...s));
+        $("addC").onclick = () => {
+          if ($("cBody").children.length >= 80) return;
+          addRow("", 3, "B");
+          renderCourses();
+          const ins = $("cBody").querySelectorAll(".c-name");
+          ins[ins.length - 1].focus();
+        };
+        $("clearC").onclick = () => {
+          $("cBody").innerHTML = "";
+          renderCourses();
+        };
+        $("cBody").addEventListener("input", (e) => {
+          if (!e.target.classList.contains("c-tc")) renderCourses();
+        });
+        $("cBody").addEventListener("change", renderCourses);
+        function courseData() {
+          const out = [];
+          $("cBody")
+            .querySelectorAll("tr")
+            .forEach((tr) => {
+              const tc = clamp(
+                parseInt(tr.querySelector(".c-tc").value) || 0,
+                0,
+                15,
+              );
+              const g = ALL.find(
+                (x) => x.l === tr.querySelector(".c-gr").value,
+              );
+              out.push({
+                n: tr.querySelector(".c-name").value.trim() || "(chưa đặt tên)",
+                tc,
+                g,
+              });
+            });
+          return out;
+        }
+        let cRes = null;
+        function renderCourses() {
+          const c = courseData();
+          let s = 0,
+            t = 0,
+            pass = 0,
+            fail = 0;
+          c.forEach((x) => {
+            s += x.tc * x.g.g;
+            t += x.tc;
+            if (x.g.l === "F") fail += x.tc;
+            else pass += x.tc;
+          });
+          cRes = t
+            ? { cpa: Math.round((s / t) * 100) / 100, tc: pass, fail }
+            : null;
+          $("cSum").textContent = t
+            ? "CPA tính được: " +
+              fmtF(s / t, 2) +
+              " · tích lũy " +
+              pass +
+              " TC" +
+              (fail ? " · " + fail + " TC bị F" : "")
+            : "Chưa có học phần nào.";
+          $("useC").disabled = !t;
+          const imp = c
+            .filter((x) => x.g.g < 4 && x.tc > 0)
+            .map((x) => ({ ...x, gain: ((4 - x.g.g) * x.tc) / (t || 1) }))
+            .sort((a, b) => b.gain - a.gain)
+            .slice(0, 6);
+          $("impBody").innerHTML = imp.length
+            ? imp
+                .map(
+                  (x) =>
+                    "<tr><td>" +
+                    esc(x.n) +
+                    ' <span class="dim">· ' +
+                    x.tc +
+                    ' TC</span></td><td><span class="grade">' +
+                    x.g.l +
+                    '</span></td><td class="num">+' +
+                    fmtF(x.gain, 2) +
+                    "</td></tr>",
+                )
+                .join("")
+            : '<tr><td colspan="3" class="dim">Không có môn nào dưới A.</td></tr>';
+        }
+        $("useC").onclick = () => {
+          if (!cRes) return;
+          S.cpa = cRes.cpa;
+          S.tc = Math.min(cRes.tc, S.tong);
+          if (cRes.fail > S.hl) S.hl = cRes.fail;
+          S.isSample = false;
+          fillForm();
+          readForm();
+          dirty = true;
+          $("saveStatus").textContent = "Có thay đổi chưa lưu";
+          renderAll();
+          $("cSum").textContent += " · Đã đưa vào hồ sơ.";
+        };
+
+        /* ================= Sau đại học ================= */
+        function renderSDH() {
+          $("sdhFrom").textContent = profileLine();
+          const k = loaiKey(S.cpa),
+            kd = applyDown(k),
+            pct = S.tc / S.tong;
+          const gradK = applyDown(loaiKey(S.cpa));
+          const cards = [];
+          const card = (title, status, cls, body, list) =>
+            cards.push(
+              '<div class="card"><div class="hd"><h4>' +
+                title +
+                '</h4><span class="pill ' +
+                cls +
+                '">' +
+                status +
+                "</span></div><p>" +
+                body +
+                "</p>" +
+                (list
+                  ? "<ul>" +
+                    list.map((x) => "<li>" + x + "</li>").join("") +
+                    "</ul>"
+                  : "") +
+                "</div>",
+            );
+          // 1 học trước ThS
+          if (S.cpa >= 2.5)
+            card(
+              "Học trước học phần thạc sĩ (đang là sinh viên)",
+              "Đủ điều kiện",
+              "ok",
+              "CPA " +
+                fmtF(S.cpa, 2) +
+                " đạt loại khá trở lên. Được công nhận tối đa 40% khối lượng chương trình thạc sĩ cùng nhóm ngành.",
+              [
+                "Hỏi Phòng Đào tạo / Khoa về danh sách học phần thạc sĩ được mở cho sinh viên.",
+              ],
+            );
+          else
+            card(
+              "Học trước học phần thạc sĩ (đang là sinh viên)",
+              "Chưa đủ",
+              "no",
+              "Cần CPA từ 2,50 (loại khá). Còn thiếu " +
+                fmtF(2.5 - S.cpa, 2) +
+                ".",
+              [
+                needFor(2.5) <= 4
+                  ? "Các tín chỉ còn lại cần GPA ≥ " +
+                    fmtF(gpaCeil(Math.max(needFor(2.5), 0)), 2) +
+                    " để CPA cuối khóa đạt 2,50."
+                  : "Khó đạt 2,50 với số tín chỉ còn lại; cần học cải thiện.",
+              ],
+            );
+          // 2 học trước TS
+          const okTC = pct >= 0.7 - 1e-9,
+            okCPA = S.cpa >= 3.2;
+          card(
+            "Học trước học phần tiến sĩ (đang là sinh viên)",
+            okTC && okCPA
+              ? "Đủ điều kiện"
+              : okCPA
+                ? "Cần thêm tín chỉ"
+                : "Chưa đủ",
+            okTC && okCPA ? "ok" : okCPA ? "warn" : "no",
+            "Cần đồng thời: tích lũy ≥ 70% chương trình và CPA loại giỏi (≥ 3,20). Được công nhận tối đa 25% khối lượng chương trình tiến sĩ.",
+            [
+              (okTC ? "✓" : "✗") +
+                " Tín chỉ: " +
+                S.tc +
+                "/" +
+                Math.ceil(0.7 * S.tong) +
+                " TC cần thiết (" +
+                fmt(pct * 100, 0) +
+                "%)" +
+                (okTC
+                  ? ""
+                  : " – còn thiếu " + (Math.ceil(0.7 * S.tong) - S.tc) + " TC"),
+              (okCPA ? "✓" : "✗") +
+                " CPA: " +
+                fmtF(S.cpa, 2) +
+                " / 3,20" +
+                (okCPA ? "" : " – còn thiếu " + fmtF(3.2 - S.cpa, 2)),
+            ],
+          );
+          // 3 dự tuyển ThS
+          const gradOK = S.cpa >= 2;
+          card(
+            "Dự tuyển thạc sĩ sau khi tốt nghiệp",
+            gradOK
+              ? S.tc >= S.tong
+                ? "Đủ điều kiện"
+                : "Đúng hướng"
+              : "Chưa đủ",
+            gradOK ? (S.tc >= S.tong ? "ok" : "info") : "no",
+            "Cần tốt nghiệp hoặc đủ điều kiện công nhận tốt nghiệp đại học (CPA ≥ 2,00, đủ tín chỉ), cộng yêu cầu đầu vào riêng của trường (ngoại ngữ, kiến thức nền).",
+            [
+              S.tc >= S.tong
+                ? "Đã đủ tín chỉ."
+                : "Còn " + (S.tong - S.tc) + " TC để tốt nghiệp.",
+            ],
+          );
+          // 4 dự tuyển TS
+          let st, cls, body;
+          const extra = S.nckh || S.kn;
+          if (gradK === "xs" || gradK === "gioi") {
+            st = "Đủ điều kiện (nếu giữ CPA)";
+            cls = "ok";
+            body =
+              "Hạng hiện tại: " +
+              loaiName(gradK) +
+              ". Tốt nghiệp hạng giỏi trở lên được dự tuyển tiến sĩ mà không cần bằng thạc sĩ.";
+          } else if (gradK === "kha") {
+            st = extra
+              ? "Đủ điều kiện (hạng khá + bổ sung)"
+              : "Cần điều kiện bổ sung";
+            cls = extra ? "ok" : "warn";
+            body =
+              "Hạng hiện tại: Khá. Được dự tuyển nếu đáp ứng yêu cầu bổ sung về công trình nghiên cứu khoa học hoặc kinh nghiệm công tác theo quy định của chương trình.";
+          } else {
+            st = "Chưa đủ";
+            cls = "no";
+            body =
+              "Cần tốt nghiệp ít nhất hạng khá (kèm điều kiện bổ sung) hoặc hạng giỏi. Có thể học thạc sĩ rồi dự tuyển tiến sĩ.";
+          }
+          const L = [];
+          if (gradK !== "xs" && gradK !== "gioi") {
+            const n = needFor(3.2);
+            L.push(
+              n > 4 + 1e-9
+                ? "Không còn đạt được hạng giỏi với số tín chỉ còn lại."
+                : n <= 1
+                  ? "Hạng giỏi gần như chắc chắn."
+                  : "Để lên hạng giỏi: các tín chỉ còn lại cần GPA ≥ " +
+                    fmtF(gpaCeil(n), 2) +
+                    ".",
+            );
+          }
+          if (downgradeActive() && (k === "xs" || k === "gioi"))
+            L.push(
+              "CPA đạt " +
+                loaiName(k) +
+                " nhưng bị hạ một mức do " +
+                (S.kl ? "kỷ luật" : "học lại vượt 5%") +
+                ".",
+            );
+          if (gradK === "kha")
+            L.push(
+              (S.nckh ? "✓" : "✗") +
+                " Công trình nghiên cứu khoa học · " +
+                (S.kn ? "✓" : "✗") +
+                " Kinh nghiệm công tác",
+            );
+          card(
+            "Dự tuyển thẳng tiến sĩ (không cần bằng thạc sĩ)",
+            st,
+            cls,
+            body,
+            L,
+          );
+          $("eligList").innerHTML = cards.join("");
+        }
+
+        /* ================= Điểm học phần ================= */
+        let mode = "toan";
+        function setMode(m) {
+          mode = m;
+          $("m-toan").setAttribute("aria-pressed", m === "toan");
+          $("m-chung").setAttribute("aria-pressed", m === "chung");
+          $("box-toan").hidden = m !== "toan";
+          $("box-chung").hidden = m !== "chung";
+          $("oCTbox").hidden = m !== "toan";
+          calcHP();
+        }
+        $("m-toan").onclick = () => setMode("toan");
+        $("m-chung").onclick = () => setMode("chung");
+        const chuyenCan = (v) => (v <= 0 ? 1 : v <= 2 ? 0 : v <= 4 ? -1 : -2);
+        function calcHP() {
+          let qt,
+            wck,
+            fail = [];
+          if (mode === "toan") {
+            const v = readNum("vang").v,
+              tc = Math.min(1, readNum("tichcuc").v),
+              lt = readNum("dlt").v,
+              gk = readNum("dgk").v;
+            const ct = chuyenCan(v) + tc;
+            const raw = ct + 0.2 * lt + (0.6 * gk) / 3;
+            qt = clamp(r05(raw), 0, 10);
+            wck = 0.5;
+            $("oCT").textContent = (ct > 0 ? "+" : "") + fmt(ct);
+            $("oQT").innerHTML =
+              fmt(qt, 1) + " <small>(" + fmt(raw, 2) + ")</small>";
+            if ($("vangGK").checked) fail.push("không có bài kiểm tra giữa kỳ");
+          } else {
+            qt = clamp(r05(readNum("dqtTay").v), 0, 10);
+            wck = parseFloat($("wck").value);
+            $("fChung").textContent =
+              "ĐHP = " + fmt(1 - wck, 1) + "×ĐQT + " + fmt(wck, 1) + "×ĐCK";
+            $("oQT").textContent = fmt(qt, 1);
+          }
+          if (qt < 3) fail.push("ĐQT dưới 3");
+          const wqt = 1 - wck;
+          const ckR = readNum("dck");
+          const hasCK = ckR.v !== null;
+          let hp = null,
+            letter = null;
+          if (hasCK) {
+            const ck = r05(ckR.v);
+            hp = wqt * qt + wck * ck;
+            letter = ALL.find((g) => hp >= g.min - 1e-9);
+            const f2 = fail.slice();
+            if (ck < 3) f2.push("ĐCK dưới 3");
+            if (hp < 4) f2.push("ĐHP dưới 4");
+            if (f2.length) letter = ALL[ALL.length - 1];
+            $("oHPbox").hidden = false;
+            $("oHP").innerHTML =
+              fmt(hp, 2) +
+              " <small>" +
+              letter.l +
+              " · " +
+              fmt(letter.g, 1) +
+              "</small>";
+            $("hpAlert").innerHTML = f2.length
+              ? '<div class="alert bad">Trượt học phần: ' +
+                f2.join(", ") +
+                ".</div>"
+              : '<div class="alert ok">Đạt điểm <b>' +
+                letter.l +
+                "</b> (" +
+                fmt(hp, 2) +
+                " điểm, thang 4: " +
+                fmt(letter.g, 1) +
+                ").</div>";
+          } else {
+            $("oHPbox").hidden = true;
+            $("hpAlert").innerHTML = fail.length
+              ? '<div class="alert bad">Đã trượt học phần: ' +
+                fail.join(", ") +
+                ". Điểm cuối kỳ không còn cứu được.</div>"
+              : "";
+          }
+          let html = "";
+          GRADES.forEach((g) => {
+            let cell;
+            if (fail.length) cell = '<span class="pill no">Không thể</span>';
+            else {
+              let need = Math.max(
+                3,
+                Math.ceil(((g.min - wqt * qt) / wck) * 2 - 1e-9) / 2,
+              );
+              if (need > 10 + 1e-9)
+                cell = '<span class="pill no">Không thể</span>';
+              else {
+                const got =
+                  hasCK && letter && ALL.indexOf(letter) <= ALL.indexOf(g);
+                cell =
+                  '<span class="need">≥ ' +
+                  fmt(need, 1) +
+                  "</span>" +
+                  (got ? ' <span class="pill done">Đã đạt</span>' : "");
+              }
+            }
+            html +=
+              '<tr><td><span class="grade">' +
+              g.l +
+              '</span></td><td class="num dim">' +
+              (g.l === "A+" ? "9,5–10" : fmt(g.min, 1) + "+") +
+              '</td><td class="num dim">' +
+              fmt(g.g, 1) +
+              "</td><td>" +
+              cell +
+              "</td></tr>";
+          });
+          $("needBody").innerHTML = html;
+        }
+        ["vang", "tichcuc", "dlt", "dgk", "dqtTay", "dck"].forEach((id) =>
+          bindNum(id, calcHP),
+        );
+        ["vangGK", "wck"].forEach((id) =>
+          $(id).addEventListener("change", calcHP),
+        );
+
+        /* ================= render all ================= */
+        function renderAll() {
+          renderAdvice();
+          renderTN();
+          renderSDH();
+        }
+
+        /* ================= account + storage ================= */
+        let db = null,
+          uid = null,
+          docRef = null;
+        function loadLocal() {
+          const raw = store.get("bk-profile");
+          if (!raw) return false;
+          try {
+            Object.assign(S, JSON.parse(raw));
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+        function sanitizeLoaded() {
+          S.he = S.he === "ks" ? "ks" : "cn";
+          S.tong = clamp(Math.round(+S.tong || 132), 90, 200);
+          S.ky = clamp(Math.round(+S.ky || 0), 0, 14);
+          S.cpa = clamp(+S.cpa || 0, 0, 4);
+          S.tc = clamp(Math.round(+S.tc || 0), 0, S.tong);
+          S.hl = clamp(Math.round(+S.hl || 0), 0, S.tong);
+          if (!LV[S.target]) S.target = "gioi";
+          if (!["lam", "ths", "ts"].includes(S.dh)) S.dh = "ths";
+          ["ten", "mssv", "nganh"].forEach(
+            (k) => (S[k] = typeof S[k] === "string" ? S[k].slice(0, 80) : ""),
+          );
+        }
+        async function save() {
+          readForm();
+          if (!formValid()) {
+            $("saveStatus").textContent =
+              "Còn ô nhập chưa hợp lệ, sửa các ô báo đỏ trước khi lưu.";
+            return;
+          }
+          const data = Object.assign({}, S, {
+            isSample: false,
+            updatedAt: new Date().toISOString(),
+          });
+          $("saveBtn").disabled = true;
+          try {
+            if (docRef) {
+              await docRef.set(data);
+            }
+            store.set("bk-profile", JSON.stringify(data));
+            S.isSample = false;
+            dirty = false;
+            $("saveStatus").textContent =
+              "Đã lưu lúc " +
+              new Date().toLocaleTimeString("vi-VN", {
+                hour: "2-digit",
+                minute: "2-digit",
+              }) +
+              (docRef ? " vào tài khoản" : " trên trình duyệt này");
+          } catch (e) {
+            store.set("bk-profile", JSON.stringify(data));
+            $("saveStatus").textContent =
+              e && e.code === "invalid_argument"
+                ? "Bạn chỉ có quyền xem trang này nên hồ sơ được lưu trên trình duyệt."
+                : "Chưa lưu được vào tài khoản, đã lưu tạm trên trình duyệt. Thử lại sau.";
+          } finally {
+            $("saveBtn").disabled = false;
+          }
+        }
+        $("saveBtn").onclick = save;
+        $("resetBtn").onclick = () => {
+          S = Object.assign({}, SAMPLE);
+          store.del("bk-profile");
+          fillForm();
+          readForm();
+          renderAll();
+          $("saveStatus").textContent = "Đã đưa về số liệu ví dụ (chưa lưu).";
+        };
+
+        async function initAccount() {
+          const use = window.claude && window.claude.use;
+          if (!use) {
+            $("loginNote").textContent =
+              "BakA là công cụ do sinh viên phát triển, không phải trang chính thức của Đại học Bách khoa Hà Nội. Kết quả chỉ để tham khảo, hãy đối chiếu quy chế đào tạo hiện hành và thông báo của trường.";
+            return;
+          }
+          let user = null;
+          try {
+            [user, db] = await Promise.all([
+              window.claude.use("user"),
+              window.claude.use("db"),
+            ]);
+          } catch (e) {}
+          if (user) {
+            const me = await user.me();
+            uid = me.id;
+            if (me.id) {
+              $("whoChip").hidden = false;
+              $("whoImg").src = me.avatarUrl;
+              $("whoName").textContent = me.name || "Đã đăng nhập";
+            }
+          }
+          if (db && uid) {
+            try {
+              docRef = db.doc("data/users/" + uid + "/profile");
+            } catch (e) {
+              docRef = null;
+            }
+          }
+          if (docRef) {
+            $("loginNote").textContent =
+              "Đã đăng nhập bằng tài khoản Claude. Hồ sơ lưu riêng cho bạn, người khác mở trang không xem được.";
+            let done = false;
+            const timer = setTimeout(() => {
+              if (!done)
+                $("saveStatus").textContent =
+                  "Chưa tải được hồ sơ từ tài khoản, đang dùng bản trên trình duyệt.";
+            }, 10000);
+            try {
+              const snap = await docRef.get();
+              done = true;
+              clearTimeout(timer);
+              if (snap.exists && !dirty) {
+                Object.assign(S, snap.data());
+                sanitizeLoaded();
+                S.isSample = false;
+                fillForm();
+                readForm();
+                renderAll();
+                $("saveStatus").textContent = "Đã tải hồ sơ đã lưu.";
+              }
+            } catch (e) {
+              done = true;
+              clearTimeout(timer);
+            }
+          } else {
+            $("loginNote").textContent =
+              "Chưa đăng nhập: hồ sơ chỉ lưu trên trình duyệt này. Đăng nhập Claude để lưu vào tài khoản và mở trên thiết bị khác.";
+          }
+        }
+
+        /* ================= góp ý ================= */
+        const FB_MAIL = "khoi.td2612145@sis.hust.edu.vn";
+        function fbText() {
+          const n = $("fbName").value.trim();
+          return (
+            "[" +
+            $("fbType").value +
+            "]\n" +
+            $("fbMsg").value.trim() +
+            (n ? "\n\nNgười gửi: " + n : "")
+          );
+        }
+        function fbUpdate() {
+          const m = $("fbMsg").value;
+          $("fbCount").textContent = m.length + "/1000";
+          const ok = m.trim().length >= 5;
+          $("fbMsg").setAttribute("aria-invalid", ok || !m ? "false" : "true");
+          $("fbMsg-err").textContent =
+            !m || ok ? "" : "Nội dung cần ít nhất 5 ký tự";
+          $("fbSend").href =
+            "mailto:" +
+            FB_MAIL +
+            "?subject=" +
+            encodeURIComponent(
+              "Góp ý Tính điểm Bách Khoa – " + $("fbType").value,
+            ) +
+            "&body=" +
+            encodeURIComponent(fbText());
+        }
+        ["fbName", "fbMsg"].forEach((id) =>
+          $(id).addEventListener("input", fbUpdate),
+        );
+        $("fbType").addEventListener("change", fbUpdate);
+        $("fbForm").addEventListener("submit", (e) => e.preventDefault());
+        $("fbSend").addEventListener("click", (e) => {
+          if ($("fbMsg").value.trim().length < 5) {
+            e.preventDefault();
+            $("fbMsg").setAttribute("aria-invalid", "true");
+            $("fbMsg-err").textContent =
+              "Viết nội dung góp ý trước (ít nhất 5 ký tự)";
+            $("fbMsg").focus();
+            return;
+          }
+          $("fbStatus").textContent =
+            "Đang mở ứng dụng email. Nếu không mở được, hãy sao chép góp ý.";
+        });
+        function copyText(t, el, okMsg) {
+          const done = () => {
+            $("fbStatus").textContent = okMsg;
+          };
+          try {
+            navigator.clipboard.writeText(t).then(done, () => {
+              fallbackSel(el);
+              $("fbStatus").textContent =
+                "Không sao chép tự động được, nội dung đã được chọn sẵn: nhấn Ctrl+C.";
+            });
+          } catch (e) {
+            fallbackSel(el);
+            $("fbStatus").textContent =
+              "Không sao chép tự động được, nội dung đã được chọn sẵn: nhấn Ctrl+C.";
+          }
+        }
+        function fallbackSel(el) {
+          if (el.select) {
+            el.focus();
+            el.select();
+          } else {
+            const r = document.createRange();
+            r.selectNodeContents(el);
+            const s = getSelection();
+            s.removeAllRanges();
+            s.addRange(r);
+          }
+        }
+        $("fbCopyMail").onclick = () =>
+          copyText(FB_MAIL, $("fbMail"), "Đã sao chép địa chỉ email.");
+        $("fbCopy").onclick = () => {
+          if ($("fbMsg").value.trim().length < 5) {
+            $("fbMsg-err").textContent =
+              "Viết nội dung góp ý trước (ít nhất 5 ký tự)";
+            $("fbMsg").focus();
+            return;
+          }
+          copyText(
+            "Gửi: " + FB_MAIL + "\n\n" + fbText(),
+            $("fbMsg"),
+            "Đã sao chép góp ý. Dán vào email gửi tới " + FB_MAIL + ".",
+          );
+        };
+        fbUpdate();
+
+        /* ================= boot ================= */
+        if (loadLocal()) {
+          sanitizeLoaded();
+        }
+        fillForm();
+        readForm();
+        setMode("toan");
+        renderCourses();
+        renderAll();
+        initAccount();
+      })();
+    </script>
+  </body>
+</html>
